@@ -1,23 +1,109 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+
+const {
+  titulo = 'SUSEJ Linux',
+  descripcion = 'SUSEJ Linux: dos experiencias, una misma identidad.'
+} = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang="es">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="description"
+      content={descripcion}
+    />
+
+    <!-- FAVICON OFICIAL SUSEJ LINUX -->
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/imagenes/logo-susej.svg"
+    />
+
+    <!-- COLOR DEL NAVEGADOR -->
+
+    <meta
+      name="theme-color"
+      content="#090d16"
+    />
+
+    <meta
+      name="generator"
+      content={Astro.generator}
+    />
+
+    <title>{titulo}</title>
+
+  </head>
+
+  <body>
+
+    <!-- MENÚ OFICIAL -->
+
+    <Navbar />
+
+    <!-- CONTENIDO DE CADA PÁGINA -->
+
+    <main>
+      <slot />
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="pie-pagina">
+
+      <p>
+        © 2026 SUSEJ Linux — Proyecto en desarrollo
+      </p>
+
+    </footer>
+
+  </body>
+
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+
+  /* CONFIGURACIÓN GENERAL */
+
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  :global(body) {
+    margin: 0;
+    min-height: 100vh;
+    background: #090d16;
+    color: #f5f7ff;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  /* PIE DE PÁGINA */
+
+  .pie-pagina {
+    padding: 30px 20px;
+    text-align: center;
+    color: #8792a8;
+    font-size: 13px;
+    border-top: 1px solid #293247;
+  }
+
 </style>

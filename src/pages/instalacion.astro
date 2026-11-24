@@ -1,0 +1,764 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+
+const ediciones = [
+  {
+    nombre: "SUSEJ DE",
+    subtitulo: "Escritorio completo",
+    descripcion:
+      "Una experiencia de escritorio intuitiva, cómoda y visualmente atractiva.",
+    icono: "◈",
+    caracteristicas: [
+      "Entorno de escritorio completo",
+      "Experiencia visual integrada",
+      "Pensada para el uso cotidiano"
+    ]
+  },
+  {
+    nombre: "SUSEJ WM-Minimalista",
+    subtitulo: "Ligereza y personalización",
+    descripcion:
+      "Una experiencia minimalista para quienes prefieren un entorno de trabajo ligero.",
+    icono: "⌘",
+    caracteristicas: [
+      "Interfaz minimalista",
+      "Enfoque en productividad",
+      "Experiencia personalizable"
+    ]
+  }
+];
+
+const requisitos = [
+  {
+    icono: "⚙️",
+    titulo: "Procesador",
+    detalle: "Pendiente de validación",
+    descripcion: "Se confirmarán las arquitecturas compatibles."
+  },
+  {
+    icono: "🧠",
+    titulo: "Memoria RAM",
+    detalle: "Pendiente de validación",
+    descripcion: "Se publicarán los requisitos para cada edición."
+  },
+  {
+    icono: "💾",
+    titulo: "Almacenamiento",
+    detalle: "Pendiente de validación",
+    descripcion: "Se indicará el espacio necesario para instalar SUSEJ."
+  },
+  {
+    icono: "🖥️",
+    titulo: "Compatibilidad",
+    detalle: "Pruebas pendientes",
+    descripcion: "Se verificarán los equipos y modos de arranque compatibles."
+  }
+];
+
+const pasos = [
+  {
+    numero: "01",
+    titulo: "Descarga SUSEJ Linux",
+    descripcion:
+      "Cuando se publiquen las imágenes ISO, podrás elegir SUSEJ DE o SUSEJ WM-Minimalista."
+  },
+  {
+    numero: "02",
+    titulo: "Prepara tu memoria USB",
+    descripcion:
+      "Utiliza una herramienta de creación de USB de arranque compatible con la imagen oficial."
+  },
+  {
+    numero: "03",
+    titulo: "Inicia desde el USB",
+    descripcion:
+      "Configura el arranque de tu computadora para iniciar desde el dispositivo preparado."
+  },
+  {
+    numero: "04",
+    titulo: "Instala SUSEJ Linux",
+    descripcion:
+      "Sigue el procedimiento oficial que publicaremos después de validar el instalador."
+  },
+  {
+    numero: "05",
+    titulo: "Disfruta tu sistema",
+    descripcion:
+      "Completa la configuración inicial y comienza a explorar tu edición de SUSEJ Linux."
+  }
+];
+
+const preguntas = [
+  {
+    pregunta: "¿SUSEJ Linux ya está disponible?",
+    respuesta:
+      "Todavía no. Ambas ediciones se encuentran en desarrollo y sus imágenes ISO se publicarán cuando finalicen las pruebas."
+  },
+  {
+    pregunta: "¿Qué diferencia existe entre SUSEJ DE y WM?",
+    respuesta:
+      "SUSEJ DE está orientado a un escritorio completo, mientras que SUSEJ WM-Minimalista prioriza una experiencia ligera y personalizable."
+  },
+  {
+    pregunta: "¿Puedo instalar SUSEJ en VirtualBox?",
+    respuesta:
+      "La instalación en máquinas virtuales forma parte de las pruebas previstas. Publicaremos instrucciones verificadas cuando estén disponibles."
+  },
+  {
+    pregunta: "¿La instalación puede borrar mis archivos?",
+    respuesta:
+      "Sí. Una instalación que modifica o formatea particiones puede eliminar datos. Antes de instalar cualquier sistema operativo, realiza una copia de seguridad."
+  }
+];
+---
+
+<Layout
+  titulo="Instalación | SUSEJ Linux"
+  descripcion="Guía de instalación, requisitos y preparación de SUSEJ Linux DE y WM-Minimalista."
+>
+  <!-- PRESENTACIÓN -->
+  <section class="intro">
+    <p class="etiqueta">GUÍA OFICIAL</p>
+
+    <h1>Instala <span>SUSEJ.</span></h1>
+
+    <p class="intro-descripcion">
+      Prepárate para descubrir SUSEJ Linux.
+      Conoce nuestras dos ediciones y los pasos
+      necesarios para preparar tu instalación.
+    </p>
+
+    <a href="#ediciones" class="boton">
+      Comenzar →
+    </a>
+  </section>
+
+  <!-- EDICIONES -->
+  <section id="ediciones" class="contenido">
+    <div class="encabezado">
+      <p class="etiqueta">DOS EXPERIENCIAS</p>
+      <h2>Elige tu edición</h2>
+      <p>
+        Dos experiencias diferentes, una misma identidad.
+      </p>
+    </div>
+
+    <div class="tarjetas">
+      {ediciones.map((edicion) => (
+        <article class="tarjeta">
+          <div class="icono" aria-hidden="true">
+            {edicion.icono}
+          </div>
+
+          <h3>{edicion.nombre}</h3>
+
+          <p class="subtitulo">{edicion.subtitulo}</p>
+
+          <p class="descripcion">{edicion.descripcion}</p>
+
+          <ul>
+            {edicion.caracteristicas.map((caracteristica) => (
+              <li>{caracteristica}</li>
+            ))}
+          </ul>
+
+          <a href="/descargas" class="boton">
+            Ver edición →
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- REQUISITOS -->
+  <section class="requisitos">
+    <div class="seccion-interior">
+      <div class="encabezado">
+        <p class="etiqueta">ANTES DE COMENZAR</p>
+        <h2>Requisitos del sistema</h2>
+        <p>
+          Estamos verificando los requisitos de hardware
+          para nuestras dos ediciones.
+        </p>
+      </div>
+
+      <div class="requisitos-grid">
+        {requisitos.map((requisito) => (
+          <article class="requisito">
+            <div class="requisito-icono" aria-hidden="true">
+              {requisito.icono}
+            </div>
+
+            <h3>{requisito.titulo}</h3>
+            <p class="requisito-detalle">
+              {requisito.detalle}
+            </p>
+            <p>{requisito.descripcion}</p>
+          </article>
+        ))}
+      </div>
+
+      <p class="nota">
+        Los requisitos mínimos y recomendados se
+        publicarán después de realizar pruebas reales.
+      </p>
+    </div>
+  </section>
+
+  <!-- GUÍA PASO A PASO -->
+  <section class="guia" id="guia">
+    <div class="seccion-interior">
+      <div class="encabezado">
+        <p class="etiqueta">PROCESO DE INSTALACIÓN</p>
+        <h2>Instalación paso a paso</h2>
+        <p>
+          Conoce las etapas generales para preparar
+          e instalar SUSEJ Linux.
+        </p>
+      </div>
+
+      <div class="pasos">
+        {pasos.map((paso) => (
+          <article class="paso">
+            <div class="numero">{paso.numero}</div>
+
+            <div class="paso-informacion">
+              <h3>{paso.titulo}</h3>
+              <p>{paso.descripcion}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="aviso">
+        <strong>Guía en preparación</strong>
+        <p>
+          Este es un resumen preliminar del proceso.
+          Las instrucciones técnicas definitivas estarán
+          disponibles después de probar las imágenes ISO
+          y el instalador de SUSEJ Linux.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREPARACIÓN DEL USB -->
+  <section class="usb">
+    <div class="seccion-interior usb-contenido">
+      <div>
+        <p class="etiqueta">MEDIO DE INSTALACIÓN</p>
+
+        <h2>Prepara tu USB de arranque</h2>
+
+        <p>
+          Para instalar SUSEJ Linux en un equipo físico,
+          se utilizará una imagen ISO oficial y una
+          memoria USB compatible.
+        </p>
+
+        <p>
+          Cuando publiquemos las primeras versiones,
+          añadiremos instrucciones detalladas para
+          preparar el dispositivo y verificar la descarga.
+        </p>
+
+        <a href="/descargas" class="boton">
+          Consultar descargas →
+        </a>
+      </div>
+
+      <div class="usb-visual">
+        <div class="usb-icono" aria-hidden="true">💾</div>
+        <h3>Imagen ISO oficial</h3>
+        <p>Disponible próximamente</p>
+        <span>Proyecto en desarrollo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section class="faq">
+    <div class="seccion-interior">
+      <div class="encabezado">
+        <p class="etiqueta">AYUDA Y SOPORTE</p>
+        <h2>Preguntas frecuentes</h2>
+        <p>
+          Respuestas a las preguntas más importantes
+          sobre SUSEJ Linux.
+        </p>
+      </div>
+
+      <div class="preguntas">
+        {preguntas.map((item) => (
+          <details class="pregunta">
+            <summary>{item.pregunta}</summary>
+            <p>{item.respuesta}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MENSAJE FINAL -->
+  <section class="final">
+    <p class="etiqueta">SUSEJ LINUX</p>
+
+    <h2>Tu sistema. <span>Tu estilo.</span></h2>
+
+    <p>
+      Estamos preparando una experiencia Linux
+      con dos ediciones y una identidad propia.
+    </p>
+
+    <a href="/blog" class="boton">
+      Seguir el desarrollo →
+    </a>
+  </section>
+</Layout>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  .etiqueta {
+    color: #a99cff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+
+  .intro {
+    padding: 100px 24px 110px;
+    text-align: center;
+    background: radial-gradient(
+      ellipse at top,
+      #202047,
+      #090d16 70%
+    );
+  }
+
+  h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    margin: 25px 0;
+    color: #f5f7ff;
+  }
+
+  h1 span,
+  .final h2 span {
+    color: #a99cff;
+  }
+
+  .intro-descripcion {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    color: #aeb8cc;
+    line-height: 1.8;
+    font-size: 18px;
+  }
+
+  .boton {
+    display: inline-block;
+    padding: 15px 25px;
+    background: #7965f5;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+
+  .boton:hover {
+    background: #9788ff;
+  }
+
+  .boton:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #a99cff;
+    outline-offset: 4px;
+  }
+
+  .contenido,
+  .seccion-interior {
+    max-width: 1150px;
+    margin: auto;
+  }
+
+  .contenido {
+    padding: 80px 24px 100px;
+  }
+
+  .seccion-interior {
+    padding: 0 24px;
+  }
+
+  .encabezado {
+    text-align: center;
+  }
+
+  .encabezado h2 {
+    font-size: clamp(29px, 4vw, 38px);
+    margin: 15px 0;
+  }
+
+  .encabezado > p:last-child {
+    color: #aeb8cc;
+    line-height: 1.7;
+  }
+
+  .tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 45px;
+  }
+
+  .tarjeta {
+    padding: 40px;
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 16px;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+  }
+
+  .tarjeta:hover {
+    transform: translateY(-5px);
+    border-color: #7965f5;
+  }
+
+  .icono {
+    color: #a99cff;
+    font-size: 45px;
+  }
+
+  .tarjeta h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .subtitulo {
+    color: #a99cff;
+  }
+
+  .descripcion {
+    color: #aeb8cc;
+    line-height: 1.8;
+    min-height: 75px;
+  }
+
+  .tarjeta ul {
+    padding-left: 20px;
+    margin: 25px 0 35px;
+  }
+
+  .tarjeta li {
+    color: #c4cad8;
+    margin-bottom: 13px;
+    line-height: 1.5;
+  }
+
+  .tarjeta li::marker {
+    color: #a99cff;
+  }
+
+  .requisitos {
+    padding: 90px 0;
+    background: #101624;
+    border-top: 1px solid #293247;
+  }
+
+  .requisitos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 45px;
+  }
+
+  .requisito {
+    padding: 28px;
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 14px;
+  }
+
+  .requisito-icono {
+    font-size: 35px;
+    margin-bottom: 18px;
+  }
+
+  .requisito h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .requisito-detalle {
+    color: #a99cff !important;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .requisito p {
+    color: #aeb8cc;
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  .nota {
+    margin-top: 30px;
+    color: #8792a8;
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  .guia {
+    padding: 95px 0;
+  }
+
+  .pasos {
+    max-width: 850px;
+    margin: 55px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .paso {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 28px;
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 14px;
+  }
+
+  .numero {
+    color: #a99cff;
+    font-size: 30px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .paso-informacion h3 {
+    margin: 0 0 10px;
+    font-size: 21px;
+  }
+
+  .paso-informacion p {
+    margin: 0;
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  .aviso {
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 25px;
+    background: #1a2234;
+    border: 1px solid #343e57;
+    border-radius: 12px;
+  }
+
+  .aviso strong {
+    color: #a99cff;
+  }
+
+  .aviso p {
+    color: #aeb8cc;
+    line-height: 1.8;
+    margin-bottom: 0;
+  }
+
+  .usb {
+    padding: 100px 0;
+    background: #101624;
+    border-top: 1px solid #293247;
+    border-bottom: 1px solid #293247;
+  }
+
+  .usb-contenido {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .usb h2 {
+    font-size: clamp(29px, 4vw, 38px);
+  }
+
+  .usb-contenido > div:first-child > p:not(.etiqueta) {
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  .usb .boton {
+    margin-top: 20px;
+  }
+
+  .usb-visual {
+    padding: 65px 30px;
+    text-align: center;
+    background: linear-gradient(
+      135deg,
+      #292451,
+      #141b2a
+    );
+    border: 1px solid #494075;
+    border-radius: 18px;
+  }
+
+  .usb-icono {
+    font-size: 65px;
+  }
+
+  .usb-visual h3 {
+    font-size: 25px;
+  }
+
+  .usb-visual p {
+    color: #aeb8cc;
+  }
+
+  .usb-visual span {
+    display: inline-block;
+    margin-top: 15px;
+    color: #a99cff;
+    font-size: 13px;
+  }
+
+  .faq {
+    padding: 95px 0;
+  }
+
+  .preguntas {
+    max-width: 850px;
+    margin: 45px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .pregunta {
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 12px;
+    padding: 22px 25px;
+  }
+
+  .pregunta[open] {
+    border-color: #7965f5;
+  }
+
+  .pregunta summary {
+    cursor: pointer;
+    color: #f5f7ff;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1.5;
+  }
+
+  .pregunta summary::marker {
+    color: #a99cff;
+  }
+
+  .pregunta p {
+    color: #aeb8cc;
+    line-height: 1.8;
+    margin-bottom: 0;
+  }
+
+  .final {
+    padding: 95px 24px;
+    background: radial-gradient(
+      ellipse at top,
+      #202047,
+      #101624 75%
+    );
+    text-align: center;
+    border-top: 1px solid #293247;
+  }
+
+  .final h2 {
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 20px 0;
+  }
+
+  .final > p:not(.etiqueta) {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 900px) {
+    .requisitos-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .usb-contenido {
+      gap: 30px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .tarjetas,
+    .usb-contenido {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .intro {
+      padding: 75px 20px;
+    }
+
+    .contenido {
+      padding: 65px 20px;
+    }
+
+    .seccion-interior {
+      padding: 0 20px;
+    }
+
+    .tarjeta {
+      padding: 28px;
+    }
+
+    .requisitos,
+    .guia,
+    .usb,
+    .faq,
+    .final {
+      padding-top: 70px;
+      padding-bottom: 70px;
+    }
+
+    .requisitos-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .paso {
+      padding: 22px;
+      gap: 15px;
+    }
+
+    .numero {
+      font-size: 25px;
+    }
+
+    .paso-informacion h3 {
+      font-size: 19px;
+    }
+
+    .usb-visual {
+      padding: 45px 20px;
+    }
+
+    .pregunta {
+      padding: 20px;
+    }
+  }
+</style>

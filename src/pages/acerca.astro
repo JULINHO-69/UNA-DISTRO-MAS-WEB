@@ -1,0 +1,810 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const valores = [
+  {
+    icono: "◇",
+    titulo: "Identidad propia",
+    descripcion:
+      "Construimos una experiencia Linux con personalidad, diseño y una identidad visual reconocible."
+  },
+  {
+    icono: "⚡",
+    titulo: "Rendimiento",
+    descripcion:
+      "Buscamos un equilibrio entre funcionalidad, eficiencia y consumo de recursos."
+  },
+  {
+    icono: "⌘",
+    titulo: "Libertad",
+    descripcion:
+      "Promovemos la personalización y la libertad de elegir cómo utilizar tu sistema operativo."
+  },
+  {
+    icono: "◎",
+    titulo: "Comunidad",
+    descripcion:
+      "Creemos en el aprendizaje, la colaboración y el crecimiento mediante el software libre."
+  }
+];
+
+const ediciones = [
+  {
+    icono: "◈",
+    nombre: "SUSEJ DE",
+    subtitulo: "Escritorio completo",
+    descripcion:
+      "Una experiencia cómoda, intuitiva y visualmente atractiva, pensada para el uso cotidiano.",
+    enlace: "/publicaciones/SUSEJ-DE"
+  },
+  {
+    icono: "⌘",
+    nombre: "SUSEJ WM-Minimalista",
+    subtitulo: "Ligereza y productividad",
+    descripcion:
+      "Una experiencia minimalista, eficiente y personalizable para quienes buscan mayor control.",
+    enlace: "/publicaciones/SUSEJ-WM"
+  }
+];
+
+const objetivos = [
+  "Desarrollar dos ediciones con identidad propia.",
+  "Crear imágenes ISO funcionales e instalables.",
+  "Realizar pruebas de rendimiento y estabilidad.",
+  "Publicar documentación y guías de instalación.",
+  "Compartir los avances del proyecto con la comunidad.",
+  "Mejorar continuamente la experiencia del usuario."
+];
+---
+
+<Layout
+  titulo="Acerca de | SUSEJ Linux"
+  descripcion="Conoce la historia, filosofía y objetivos del proyecto SUSEJ Linux."
+>
+
+  <!-- PRESENTACIÓN -->
+
+  <section class="intro">
+
+    <p class="etiqueta">CONOCE NUESTRO PROYECTO</p>
+
+    <h1>Somos <span>SUSEJ.</span></h1>
+
+    <p class="intro-descripcion">
+      Más que una distribución Linux.
+      Una nueva forma de experimentar la libertad,
+      la personalización y la tecnología.
+    </p>
+
+    <div class="estado">
+      <span class="punto"></span>
+      Proyecto en desarrollo
+    </div>
+
+  </section>
+
+
+  <!-- HISTORIA -->
+
+  <section class="historia">
+
+    <div class="contenedor historia-grid">
+
+      <div>
+
+        <p class="etiqueta">NUESTRO ORIGEN</p>
+
+        <h2>¿Qué es SUSEJ Linux?</h2>
+
+        <p>
+          SUSEJ Linux es un proyecto de distribución
+          Linux que nace con el propósito de construir
+          una experiencia informática con identidad propia.
+        </p>
+
+        <p>
+          Nuestro objetivo es combinar diseño,
+          funcionalidad, rendimiento y personalización
+          en un sistema que se adapte a diferentes
+          formas de trabajar.
+        </p>
+
+        <p>
+          Actualmente estamos desarrollando dos ediciones
+          que comparten una misma filosofía, pero ofrecen
+          experiencias diferentes.
+        </p>
+
+      </div>
+
+      <div class="identidad">
+
+        <div class="marca">SUSEJ<span>.</span></div>
+
+        <p>LINUX DISTRIBUTION</p>
+
+        <div class="linea"></div>
+
+        <h3>Tu sistema. Tu estilo.</h3>
+
+        <span class="identidad-texto">
+          Dos experiencias, una misma identidad.
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MISIÓN Y VISIÓN -->
+
+  <section class="mision-vision">
+
+    <div class="contenedor">
+
+      <div class="encabezado">
+
+        <p class="etiqueta">NUESTRO PROPÓSITO</p>
+
+        <h2>Mirando hacia el futuro</h2>
+
+      </div>
+
+      <div class="dos-columnas">
+
+        <article class="tarjeta">
+
+          <div class="icono">◎</div>
+
+          <h3>Nuestra misión</h3>
+
+          <p>
+            Desarrollar una distribución Linux accesible,
+            funcional y personalizable que permita a los
+            usuarios disfrutar de una experiencia
+            informática adaptada a sus necesidades.
+          </p>
+
+        </article>
+
+        <article class="tarjeta">
+
+          <div class="icono">◇</div>
+
+          <h3>Nuestra visión</h3>
+
+          <p>
+            Consolidar SUSEJ Linux como un proyecto
+            reconocido por su identidad visual,
+            eficiencia, innovación y compromiso
+            con el software libre.
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FILOSOFÍA -->
+
+  <section class="filosofia">
+
+    <div class="contenedor">
+
+      <div class="encabezado">
+
+        <p class="etiqueta">LO QUE NOS DEFINE</p>
+
+        <h2>Nuestra filosofía</h2>
+
+        <p>
+          Los principios que guían el desarrollo
+          de SUSEJ Linux.
+        </p>
+
+      </div>
+
+      <div class="valores-grid">
+
+        {valores.map((valor) => (
+
+          <article class="tarjeta valor">
+
+            <div class="icono" aria-hidden="true">
+              {valor.icono}
+            </div>
+
+            <h3>{valor.titulo}</h3>
+
+            <p>{valor.descripcion}</p>
+
+          </article>
+
+        ))}
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- EDICIONES -->
+
+  <section class="ediciones">
+
+    <div class="contenedor">
+
+      <div class="encabezado">
+
+        <p class="etiqueta">DOS EXPERIENCIAS</p>
+
+        <h2>Una misma identidad</h2>
+
+        <p>
+          Diferentes formas de disfrutar SUSEJ Linux.
+        </p>
+
+      </div>
+
+      <div class="dos-columnas">
+
+        {ediciones.map((edicion) => (
+
+          <article class="tarjeta">
+
+            <div class="icono" aria-hidden="true">
+              {edicion.icono}
+            </div>
+
+            <h3>{edicion.nombre}</h3>
+
+            <p class="subtitulo">
+              {edicion.subtitulo}
+            </p>
+
+            <p>{edicion.descripcion}</p>
+
+            <a href={edicion.enlace} class="enlace">
+              Conocer esta edición →
+            </a>
+
+          </article>
+
+        ))}
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- EQUIPO -->
+
+  <section class="equipo">
+
+    <div class="contenedor equipo-contenido">
+
+      <p class="etiqueta">DETRÁS DEL PROYECTO</p>
+
+      <h2>Equipo de desarrollo</h2>
+
+      <p>
+        SUSEJ Linux es un proyecto en construcción,
+        impulsado por el interés en Linux, la tecnología,
+        el aprendizaje y el desarrollo de software.
+      </p>
+
+      <div class="equipo-tarjeta">
+
+        <div class="equipo-icono">S<span>.</span></div>
+
+        <h3>SUSEJ Linux Team</h3>
+
+        <p>Desarrollo, diseño e innovación.</p>
+
+        <span class="subtitulo">
+          Proyecto en desarrollo
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- OBJETIVOS -->
+
+  <section class="objetivos">
+
+    <div class="contenedor">
+
+      <div class="encabezado">
+
+        <p class="etiqueta">NUESTRO CAMINO</p>
+
+        <h2>Objetivos del proyecto</h2>
+
+        <p>
+          Cada etapa nos acerca a nuestra primera versión.
+        </p>
+
+      </div>
+
+      <div class="lista-objetivos">
+
+        {objetivos.map((objetivo, indice) => (
+
+          <article class="objetivo">
+
+            <div class="numero">
+              {String(indice + 1).padStart(2, "0")}
+            </div>
+
+            <p>{objetivo}</p>
+
+          </article>
+
+        ))}
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MENSAJE FINAL -->
+
+  <section class="final">
+
+    <p class="etiqueta">EL FUTURO COMIENZA AQUÍ</p>
+
+    <h2>Tu sistema. <span>Tu estilo.</span></h2>
+
+    <p>
+      Acompáñanos mientras construimos
+      el futuro de SUSEJ Linux.
+    </p>
+
+    <div class="acciones">
+
+      <a href="/blog" class="boton">
+        Seguir el desarrollo →
+      </a>
+
+      <a href="/descargas" class="boton secundario">
+        Explorar ediciones
+      </a>
+
+    </div>
+
+  </section>
+
+</Layout>
+
+
+<style>
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .contenedor {
+    max-width: 1150px;
+    margin: auto;
+    padding: 0 24px;
+  }
+
+  .etiqueta {
+    color: #a99cff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+
+  .intro {
+    padding: 110px 24px;
+    text-align: center;
+    background: radial-gradient(
+      ellipse at top,
+      #202047,
+      #090d16 70%
+    );
+  }
+
+  h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    color: #f5f7ff;
+    margin: 25px 0;
+  }
+
+  h1 span,
+  .final h2 span,
+  .marca span,
+  .equipo-icono span {
+    color: #a99cff;
+  }
+
+  h2 {
+    font-size: clamp(29px, 4vw, 40px);
+    color: #f5f7ff;
+    line-height: 1.3;
+  }
+
+  h3 {
+    color: #f5f7ff;
+    font-size: 24px;
+  }
+
+  .intro-descripcion {
+    max-width: 700px;
+    margin: auto;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #aeb8cc;
+  }
+
+  .estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 35px;
+    padding: 14px 22px;
+    border: 1px solid #343e57;
+    border-radius: 30px;
+    background: #1a2234;
+    color: #a99cff;
+    font-size: 14px;
+  }
+
+  .punto {
+    width: 8px;
+    height: 8px;
+    background: #a99cff;
+    border-radius: 50%;
+  }
+
+  .historia,
+  .mision-vision,
+  .filosofia,
+  .ediciones,
+  .equipo,
+  .objetivos {
+    padding: 95px 0;
+  }
+
+  .historia-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .historia p:not(.etiqueta),
+  .tarjeta p,
+  .equipo-contenido > p:not(.etiqueta) {
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  .identidad {
+    padding: 65px 25px;
+    background: linear-gradient(
+      135deg,
+      #292451,
+      #141b2a
+    );
+    border: 1px solid #494075;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  .marca {
+    font-size: clamp(45px, 7vw, 75px);
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .identidad > p {
+    font-size: 12px;
+    letter-spacing: 5px;
+  }
+
+  .linea {
+    width: 70px;
+    height: 3px;
+    margin: 30px auto;
+    background: #a99cff;
+  }
+
+  .identidad-texto {
+    color: #aeb8cc;
+    font-size: 14px;
+  }
+
+  .mision-vision,
+  .ediciones,
+  .objetivos {
+    background: #101624;
+    border-top: 1px solid #293247;
+    border-bottom: 1px solid #293247;
+  }
+
+  .encabezado {
+    text-align: center;
+    margin-bottom: 45px;
+  }
+
+  .encabezado > p:not(.etiqueta) {
+    color: #aeb8cc;
+    line-height: 1.7;
+  }
+
+  .dos-columnas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .valores-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .tarjeta {
+    padding: 35px;
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 16px;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .tarjeta:hover {
+    transform: translateY(-5px);
+    border-color: #7965f5;
+  }
+
+  .icono {
+    font-size: 45px;
+    color: #a99cff;
+    margin-bottom: 20px;
+  }
+
+  .valor {
+    padding: 25px;
+  }
+
+  .valor h3 {
+    font-size: 21px;
+  }
+
+  .valor p {
+    font-size: 15px;
+  }
+
+  .subtitulo {
+    color: #a99cff !important;
+  }
+
+  .enlace {
+    display: inline-block;
+    margin-top: 20px;
+    color: #a99cff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .enlace:hover {
+    color: white;
+  }
+
+  .equipo-contenido {
+    text-align: center;
+    max-width: 800px;
+  }
+
+  .equipo-tarjeta {
+    max-width: 450px;
+    margin: 45px auto 0;
+    padding: 40px;
+    border: 1px solid #293247;
+    border-radius: 18px;
+    background: #141b2a;
+  }
+
+  .equipo-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    margin: auto;
+    background: #292451;
+    border: 1px solid #494075;
+    border-radius: 24px;
+    color: white;
+    font-size: 48px;
+    font-weight: 900;
+  }
+
+  .equipo-tarjeta p {
+    color: #aeb8cc;
+  }
+
+  .lista-objetivos {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    gap: 16px;
+  }
+
+  .objetivo {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 22px 28px;
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 12px;
+  }
+
+  .numero {
+    color: #a99cff;
+    font-size: 26px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .objetivo p {
+    margin: 0;
+    color: #c4cad8;
+    line-height: 1.7;
+  }
+
+  .final {
+    padding: 100px 24px;
+    text-align: center;
+    background: radial-gradient(
+      ellipse at top,
+      #202047,
+      #090d16 75%
+    );
+  }
+
+  .final h2 {
+    font-size: clamp(35px, 6vw, 60px);
+    margin: 20px 0;
+  }
+
+  .final > p:not(.etiqueta) {
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  .acciones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+  }
+
+  .boton {
+    display: inline-block;
+    padding: 16px 26px;
+    background: #7965f5;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 9px;
+    border: 1px solid #7965f5;
+    transition: background 0.3s ease;
+  }
+
+  .boton:hover {
+    background: #9788ff;
+  }
+
+  .secundario {
+    background: transparent;
+    border-color: #494075;
+  }
+
+  .secundario:hover {
+    background: #292451;
+  }
+
+  .boton:focus-visible,
+  .enlace:focus-visible {
+    outline: 2px solid #a99cff;
+    outline-offset: 4px;
+  }
+
+  /* TABLETAS */
+
+  @media (max-width: 900px) {
+
+    .valores-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .historia-grid {
+      gap: 30px;
+    }
+
+  }
+
+  @media (max-width: 800px) {
+
+    .historia-grid,
+    .dos-columnas {
+      grid-template-columns: 1fr;
+    }
+
+  }
+
+  /* CELULARES */
+
+  @media (max-width: 600px) {
+
+    .intro {
+      padding: 75px 20px;
+    }
+
+    .contenedor {
+      padding: 0 20px;
+    }
+
+    .historia,
+    .mision-vision,
+    .filosofia,
+    .ediciones,
+    .equipo,
+    .objetivos {
+      padding: 65px 0;
+    }
+
+    .valores-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .tarjeta {
+      padding: 28px;
+    }
+
+    .identidad {
+      padding: 45px 20px;
+    }
+
+    .objetivo {
+      padding: 20px;
+      gap: 15px;
+    }
+
+    .numero {
+      font-size: 22px;
+    }
+
+    .final {
+      padding: 70px 20px;
+    }
+
+    .acciones {
+      flex-direction: column;
+    }
+
+  }
+
+</style>

@@ -1,0 +1,144 @@
+/* ==================================
+   SUSEJ LINUX — ESTILOS GLOBALES
+   ================================== */
+
+:root {
+  /* Colores principales */
+  --color-fondo: #090d16;
+  --color-superficie: #151c2b;
+  --color-tarjeta: #141b2a;
+
+  /* Identidad SUSEJ */
+  --color-primario: #7965f5;
+  --color-primario-claro: #a99cff;
+
+  /* Textos */
+  --color-texto: #f5f7ff;
+  --color-texto-secundario: #aeb8cc;
+
+  /* Bordes */
+  --color-borde: #293247;
+
+  /* Diseño */
+  --radio-tarjeta: 16px;
+  --ancho-maximo: 1150px;
+}
+
+/* ==================================
+   CONFIGURACIÓN GENERAL
+   ================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==================================
+   IMÁGENES Y ELEMENTOS MULTIMEDIA
+   ================================== */
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+/* ==================================
+   TEXTOS
+   ================================== */
+
+h1,
+h2,
+h3,
+h4,
+p {
+  overflow-wrap: break-word;
+}
+
+/* ==================================
+   BOTONES Y FORMULARIOS
+   ================================== */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ==================================
+   SELECCIÓN DE TEXTO
+   ================================== */
+
+::selection {
+  background: var(--color-primario);
+  color: #ffffff;
+}
+
+/* ==================================
+   ADAPTACIÓN PARA CELULARES
+   ================================== */
+
+@media (max-width: 600px) {
+
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    width: 100%;
+    min-width: 0;
+  }
+
+  main {
+    width: 100%;
+    min-width: 0;
+  }
+
+}
+
+/* ==================================
+   ACCESIBILIDAD
+   ================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+}

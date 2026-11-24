@@ -1,0 +1,198 @@
+---
+const enlaces = [
+  { nombre: "Inicio", ruta: "/#inicio" },
+  { nombre: "Ediciones", ruta: "/#ediciones" },
+  { nombre: "Descargas", ruta: "/descargas" },
+  { nombre: "Blog", ruta: "/blog" },
+  { nombre: "Instalación", ruta: "/instalacion" },
+  { nombre: "Acerca de", ruta: "/acerca" }
+];
+
+const paginaActual = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="encabezado">
+
+  <nav class="navegacion" aria-label="Navegación principal">
+
+    <!-- LOGOTIPO OFICIAL SUSEJ -->
+
+    <a href="/" class="logo">
+
+      <img
+        src="/imagenes/logo-susej.svg"
+        alt=""
+        width="42"
+        height="42"
+      />
+
+      <span class="nombre-logo">
+        SUSEJ<span>.</span>
+      </span>
+
+    </a>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+
+    <div class="menu">
+
+      {enlaces.map((enlace) => {
+
+        const activo =
+          paginaActual !== "/" &&
+          paginaActual === enlace.ruta;
+
+        return (
+          <a
+            href={enlace.ruta}
+            class:list={{ activo }}
+            aria-current={activo ? "page" : undefined}
+          >
+            {enlace.nombre}
+          </a>
+        );
+
+      })}
+
+    </div>
+
+  </nav>
+
+</header>
+
+<style>
+
+  /* ENCABEZADO */
+
+  .encabezado {
+    background: #0e1420;
+    border-bottom: 1px solid #293247;
+  }
+
+  /* NAVEGACIÓN */
+
+  .navegacion {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  /* LOGOTIPO OFICIAL */
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .logo img {
+    width: 42px;
+    height: 42px;
+    display: block;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover img {
+    transform: scale(1.08);
+  }
+
+  .nombre-logo {
+    color: #ffffff;
+  }
+
+  .nombre-logo span {
+    color: #a99cff;
+  }
+
+  /* MENÚ PRINCIPAL */
+
+  .menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+
+  .menu a {
+    color: #c4cad8;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+  }
+
+  .menu a:hover,
+  .menu a.activo {
+    color: #a99cff;
+  }
+
+  .menu a.activo {
+    font-weight: bold;
+  }
+
+  /* ACCESIBILIDAD */
+
+  .logo:focus-visible,
+  .menu a:focus-visible {
+    outline: 2px solid #a99cff;
+    outline-offset: 5px;
+    border-radius: 4px;
+  }
+
+  /* DISEÑO PARA TABLETAS */
+
+  @media (max-width: 800px) {
+
+    .navegacion {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .menu {
+      gap: 15px;
+    }
+
+    .menu a {
+      font-size: 14px;
+    }
+
+  }
+
+  /* DISEÑO PARA CELULARES */
+
+  @media (max-width: 480px) {
+
+    .navegacion {
+      padding: 20px 15px;
+    }
+
+    .logo {
+      font-size: 25px;
+    }
+
+    .logo img {
+      width: 38px;
+      height: 38px;
+    }
+
+    .menu {
+      gap: 12px 16px;
+    }
+
+    .menu a {
+      font-size: 13px;
+    }
+
+  }
+
+</style>

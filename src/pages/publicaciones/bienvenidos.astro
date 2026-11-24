@@ -1,0 +1,243 @@
+
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  titulo="Bienvenidos a SUSEJ Linux | Blog"
+  descripcion="Conoce el proyecto SUSEJ Linux y sus dos ediciones."
+>
+  <article class="publicacion">
+    <a href="/blog" class="volver">
+      ← Volver al Blog
+    </a>
+
+    <header class="encabezado">
+      <p class="categoria">DESARROLLO · SUSEJ LINUX</p>
+
+      <h1>Bienvenidos al proyecto <span>SUSEJ Linux</span></h1>
+
+      <p class="resumen">
+        Conoce nuestra distribución Linux y las dos
+        experiencias que estamos preparando.
+      </p>
+
+      <div class="estado">
+        🚀 Proyecto en desarrollo
+      </div>
+    </header>
+
+    <div class="contenido">
+      <h2>¿Qué es SUSEJ Linux?</h2>
+
+      <p>
+        SUSEJ Linux es un proyecto de distribución Linux
+        que busca ofrecer una experiencia moderna,
+        personalizable y accesible.
+      </p>
+
+      <p>
+        Nuestro objetivo es desarrollar un sistema con
+        identidad propia, ofreciendo dos formas
+        diferentes de utilizar Linux.
+      </p>
+
+      <h2>Nuestras dos ediciones</h2>
+
+      <div class="ediciones">
+        <section class="tarjeta">
+          <div class="icono">◈</div>
+
+          <h3>SUSEJ DE</h3>
+
+          <p>
+            Una edición con entorno de escritorio completo,
+            diseñada para ofrecer comodidad, facilidad de
+            uso y una experiencia visual atractiva.
+          </p>
+        </section>
+
+        <section class="tarjeta">
+          <div class="icono">⌘</div>
+
+          <h3>SUSEJ WM-Minimalista</h3>
+
+          <p>
+            Una edición ligera y personalizable,
+            enfocada en productividad y eficiencia.
+          </p>
+        </section>
+      </div>
+
+      <h2>¿Qué viene después?</h2>
+
+      <p>
+        Continuaremos trabajando en el desarrollo,
+        las pruebas y la personalización de SUSEJ Linux.
+      </p>
+
+      <p>
+        En este blog compartiremos novedades,
+        avances y futuras versiones del proyecto.
+      </p>
+
+      <div class="aviso">
+        <strong>SUSEJ Linux está en desarrollo.</strong>
+        Las imágenes ISO estarán disponibles cuando
+        finalicen las pruebas correspondientes.
+      </div>
+
+      <a href="/descargas" class="boton">
+        Conocer las ediciones →
+      </a>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .publicacion {
+    max-width: 1000px;
+    margin: auto;
+    padding: 70px 24px 110px;
+  }
+
+  .volver {
+    color: #a99cff;
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  .volver:hover {
+    text-decoration: underline;
+  }
+
+  .encabezado {
+    padding: 75px 0 55px;
+    text-align: center;
+    border-bottom: 1px solid #293247;
+  }
+
+  .categoria {
+    color: #a99cff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin: 25px 0;
+  }
+
+  h1 span {
+    color: #a99cff;
+  }
+
+  .resumen {
+    max-width: 700px;
+    margin: auto;
+    color: #aeb8cc;
+    font-size: 19px;
+    line-height: 1.8;
+  }
+
+  .estado {
+    margin-top: 30px;
+    color: #a99cff;
+    font-size: 14px;
+  }
+
+  .contenido {
+    max-width: 850px;
+    margin: 55px auto 0;
+  }
+
+  h2 {
+    font-size: 30px;
+    margin: 45px 0 20px;
+  }
+
+  .contenido > p {
+    color: #aeb8cc;
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .ediciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+  }
+
+  .tarjeta {
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 16px;
+    padding: 30px;
+  }
+
+  .icono {
+    color: #a99cff;
+    font-size: 42px;
+  }
+
+  h3 {
+    font-size: 23px;
+    margin: 20px 0 12px;
+  }
+
+  .tarjeta p {
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  .aviso {
+    margin: 35px 0;
+    padding: 25px;
+    background: #1a2234;
+    border: 1px solid #343e57;
+    border-radius: 12px;
+    color: #c4cad8;
+    line-height: 1.8;
+  }
+
+  .aviso strong {
+    color: #a99cff;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .boton {
+    display: inline-block;
+    padding: 16px 28px;
+    background: #7965f5;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: bold;
+  }
+
+  .boton:hover {
+    background: #9788ff;
+  }
+
+  @media (max-width: 700px) {
+    .publicacion {
+      padding: 45px 20px 75px;
+    }
+
+    .encabezado {
+      padding: 55px 0 40px;
+    }
+
+    .ediciones {
+      grid-template-columns: 1fr;
+    }
+
+    h2 {
+      font-size: 26px;
+    }
+  }
+</style>

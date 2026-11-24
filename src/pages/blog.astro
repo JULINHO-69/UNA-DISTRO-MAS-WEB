@@ -1,0 +1,415 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+
+const noticias = [
+  {
+    categoria: "DESARROLLO",
+    titulo: "Bienvenidos al proyecto SUSEJ Linux",
+    descripcion:
+      "Conoce nuestro proyecto de distribución Linux y las dos experiencias que estamos preparando.",
+    icono: "🚀",
+    fecha: "Fecha por confirmar",
+    estado: "En desarrollo",
+    enlace: "/publicaciones/bienvenidos"
+  },
+  {
+    categoria: "EDICIONES",
+    titulo: "SUSEJ DE: escritorio completo",
+    descripcion:
+      "Descubre nuestra propuesta de una experiencia de escritorio cómoda, intuitiva y visual.",
+    icono: "🖥️",
+    fecha: "Fecha por confirmar",
+    estado: "En desarrollo",
+    enlace: "/publicaciones/SUSEJ-DE"
+  },
+  {
+    categoria: "EDICIONES",
+    titulo: "SUSEJ WM: experiencia minimalista",
+    descripcion:
+      "Una edición enfocada en ligereza, productividad y personalización.",
+    icono: "⌨️",
+    fecha: "Fecha por confirmar",
+    estado: "En desarrollo",
+    enlace: "/publicaciones/SUSEJ-WM"
+  }
+];
+---
+
+<Layout
+  titulo="Blog | SUSEJ Linux"
+  descripcion="Noticias, novedades y avances del proyecto SUSEJ Linux."
+>
+  <!-- PRESENTACIÓN DEL BLOG -->
+  <section class="intro">
+    <p class="etiqueta">NOTICIAS Y NOVEDADES</p>
+
+    <h1>Blog de <span>SUSEJ.</span></h1>
+
+    <p class="intro-descripcion">
+      Descubre las novedades y conoce cómo evoluciona
+      nuestro proyecto de distribución Linux.
+    </p>
+  </section>
+
+  <!-- PUBLICACIONES -->
+  <section class="contenido">
+    <div class="encabezado">
+      <p class="etiqueta">ACTUALIDAD SUSEJ</p>
+
+      <h2>Últimas publicaciones</h2>
+
+      <p>
+        Explora las novedades y los avances de SUSEJ Linux.
+      </p>
+    </div>
+
+    <div class="noticias">
+      {noticias.map((noticia) => (
+        <article class="tarjeta">
+
+          <div class="imagen">
+            <span aria-hidden="true">{noticia.icono}</span>
+          </div>
+
+          <div class="informacion">
+
+            <div class="metadatos">
+              <span class="categoria">
+                {noticia.categoria}
+              </span>
+
+              <span class="fecha">
+                {noticia.fecha}
+              </span>
+            </div>
+
+            <h3>{noticia.titulo}</h3>
+
+            <p class="descripcion">
+              {noticia.descripcion}
+            </p>
+
+            <div class="estado">
+              <span class="punto"></span>
+              {noticia.estado}
+            </div>
+
+            {noticia.enlace ? (
+              <a href={noticia.enlace} class="leer">
+                Leer publicación →
+              </a>
+            ) : (
+              <span class="proximamente">
+                Publicación próximamente
+              </span>
+            )}
+
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- INFORMACIÓN DEL PROYECTO -->
+  <section class="proyecto">
+    <div class="proyecto-contenido">
+
+      <p class="etiqueta">NUESTRO PROYECTO</p>
+
+      <h2>SUSEJ Linux sigue evolucionando</h2>
+
+      <p>
+        Estamos trabajando en dos experiencias diferentes:
+        SUSEJ DE y SUSEJ WM-Minimalista.
+      </p>
+
+      <p>
+        Aquí compartiremos los avances del desarrollo,
+        las pruebas, las novedades y las futuras versiones.
+      </p>
+
+      <a href="/descargas" class="boton">
+        Explorar ediciones →
+      </a>
+
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* CONFIGURACIÓN GENERAL */
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* PRESENTACIÓN DEL BLOG */
+
+  .intro {
+    padding: 95px 20px 90px;
+    text-align: center;
+    background: radial-gradient(
+      ellipse at top,
+      #202047,
+      #090d16 70%
+    );
+  }
+
+  .etiqueta {
+    color: #a99cff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+
+  h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    margin: 25px 0;
+    color: #f5f7ff;
+  }
+
+  h1 span {
+    color: #a99cff;
+  }
+
+  .intro-descripcion {
+    max-width: 650px;
+    margin: auto;
+    color: #aeb8cc;
+    line-height: 1.8;
+    font-size: 18px;
+  }
+
+  /* CONTENIDO PRINCIPAL */
+
+  .contenido {
+    max-width: 1150px;
+    margin: auto;
+    padding: 70px 24px 100px;
+  }
+
+  .encabezado h2 {
+    font-size: 35px;
+    margin: 15px 0 10px;
+  }
+
+  .encabezado > p:last-child {
+    color: #aeb8cc;
+  }
+
+  /* CUADRÍCULA DE NOTICIAS */
+
+  .noticias {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+  }
+
+  /* TARJETAS */
+
+  .tarjeta {
+    overflow: hidden;
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 16px;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .tarjeta:hover {
+    transform: translateY(-5px);
+    border-color: #7965f5;
+  }
+
+  .imagen {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+      135deg,
+      #292451,
+      #111a2a
+    );
+  }
+
+  .imagen span {
+    font-size: 55px;
+  }
+
+  .informacion {
+    padding: 25px;
+  }
+
+  /* METADATOS */
+
+  .metadatos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .categoria {
+    color: #a99cff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  .fecha {
+    color: #8792a8;
+    font-size: 12px;
+  }
+
+  /* TÍTULOS Y DESCRIPCIONES */
+
+  h3 {
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 22px 0 15px;
+    color: #f5f7ff;
+  }
+
+  .descripcion {
+    color: #aeb8cc;
+    line-height: 1.7;
+  }
+
+  /* ESTADO DE DESARROLLO */
+
+  .estado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    color: #a99cff;
+    font-size: 13px;
+  }
+
+  .punto {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #a99cff;
+  }
+
+  /* BOTÓN LEER PUBLICACIÓN */
+
+  .leer {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 18px;
+    background: #7965f5;
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.3s ease;
+  }
+
+  .leer:hover {
+    background: #9788ff;
+  }
+
+  .leer:focus-visible,
+  .boton:focus-visible {
+    outline: 2px solid #a99cff;
+    outline-offset: 4px;
+  }
+
+  .proximamente {
+    display: block;
+    margin-top: 25px;
+    color: #8792a8;
+    font-size: 13px;
+  }
+
+  /* INFORMACIÓN DEL PROYECTO */
+
+  .proyecto {
+    padding: 85px 24px;
+    background: #101624;
+    border-top: 1px solid #293247;
+    text-align: center;
+  }
+
+  .proyecto-contenido {
+    max-width: 750px;
+    margin: auto;
+  }
+
+  .proyecto h2 {
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 20px 0;
+  }
+
+  .proyecto-contenido > p:not(.etiqueta) {
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  /* BOTÓN EXPLORAR EDICIONES */
+
+  .boton {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 16px 28px;
+    background: #7965f5;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+
+  .boton:hover {
+    background: #9788ff;
+  }
+
+  /* TABLETAS */
+
+  @media (max-width: 900px) {
+    .noticias {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* CELULARES */
+
+  @media (max-width: 600px) {
+    .noticias {
+      grid-template-columns: 1fr;
+    }
+
+    .intro {
+      padding: 70px 20px;
+    }
+
+    .contenido {
+      padding: 55px 20px 75px;
+    }
+
+    .encabezado h2 {
+      font-size: 29px;
+    }
+
+    .informacion {
+      padding: 22px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 9vw, 55px);
+    }
+
+    .proyecto {
+      padding: 65px 20px;
+    }
+  }
+</style>

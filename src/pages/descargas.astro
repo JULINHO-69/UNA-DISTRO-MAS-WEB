@@ -1,0 +1,561 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+
+const ediciones = [
+  {
+    nombre: "SUSEJ DE",
+    tipo: "Edición de escritorio",
+    descripcion:
+      "Una experiencia Linux completa, cómoda y visualmente atractiva.",
+    icono: "◈",
+    enlace: "/publicaciones/SUSEJ-DE",
+    caracteristicas: [
+      "Entorno de escritorio completo",
+      "Diseño visual integrado",
+      "Pensada para el uso cotidiano"
+    ]
+  },
+  {
+    nombre: "SUSEJ WM-Minimalista",
+    tipo: "Edición minimalista",
+    descripcion:
+      "Una experiencia ligera, enfocada en productividad y personalización.",
+    icono: "⌘",
+    enlace: "/publicaciones/SUSEJ-WM",
+    caracteristicas: [
+      "Interfaz minimalista",
+      "Enfoque en ligereza",
+      "Mayor personalización"
+    ]
+  }
+];
+---
+
+<Layout
+  titulo="Descargas | SUSEJ Linux"
+  descripcion="Conoce las ediciones SUSEJ Linux DE y WM-Minimalista y consulta el estado de sus futuras descargas."
+>
+  <!-- PRESENTACIÓN -->
+  <section class="intro">
+    <p class="etiqueta">SUSEJ LINUX</p>
+
+    <h1>
+      Descarga <span>SUSEJ.</span>
+    </h1>
+
+    <p class="intro-descripcion">
+      Elige la edición que mejor se adapte a tu forma
+      de trabajar. Dos experiencias, una misma identidad.
+    </p>
+
+    <div class="estado-general">
+      <span class="punto"></span>
+      Imágenes ISO en desarrollo
+    </div>
+  </section>
+
+  <!-- EDICIONES -->
+  <section class="contenedor">
+    <div class="encabezado">
+      <p class="etiqueta">NUESTRAS EDICIONES</p>
+      <h2>Elige tu experiencia</h2>
+      <p>
+        Estamos preparando dos versiones de SUSEJ Linux.
+      </p>
+    </div>
+
+    <div class="tarjetas">
+      {ediciones.map((edicion) => (
+        <article class="tarjeta">
+          <div class="icono" aria-hidden="true">
+            {edicion.icono}
+          </div>
+
+          <h3>{edicion.nombre}</h3>
+
+          <p class="tipo">{edicion.tipo}</p>
+
+          <p class="descripcion">{edicion.descripcion}</p>
+
+          <ul class="caracteristicas">
+            {edicion.caracteristicas.map((caracteristica) => (
+              <li>{caracteristica}</li>
+            ))}
+          </ul>
+
+          <div class="estado">
+            <span class="punto"></span>
+            En desarrollo
+          </div>
+
+          <button type="button" disabled>
+            Descarga próximamente
+          </button>
+
+          <a href={edicion.enlace} class="enlace-edicion">
+            Conocer esta edición →
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <!-- AVISO SOBRE LAS ISO -->
+    <div class="aviso">
+      <div class="aviso-icono" aria-hidden="true">🚀</div>
+
+      <h2>Estamos preparando SUSEJ Linux</h2>
+
+      <p>
+        Las imágenes ISO oficiales estarán disponibles
+        cuando finalicen el desarrollo y las pruebas
+        de cada edición.
+      </p>
+
+      <p>
+        Publicaremos los enlaces de descarga, la
+        información de las versiones y las instrucciones
+        correspondientes cuando estén verificadas.
+      </p>
+
+      <a href="/blog" class="boton">
+        Ver novedades del proyecto →
+      </a>
+    </div>
+  </section>
+
+  <!-- INFORMACIÓN DE DESCARGA -->
+  <section class="informacion">
+    <div class="informacion-interior">
+      <div class="encabezado">
+        <p class="etiqueta">INFORMACIÓN IMPORTANTE</p>
+        <h2>Antes de instalar</h2>
+        <p>
+          Cuando SUSEJ Linux esté disponible,
+          aquí encontrarás la información necesaria
+          para comenzar.
+        </p>
+      </div>
+
+      <div class="informacion-grid">
+        <article class="info-tarjeta">
+          <div class="info-icono" aria-hidden="true">💿</div>
+
+          <h3>Imágenes ISO</h3>
+
+          <p>
+            Publicaremos las imágenes oficiales
+            de SUSEJ DE y SUSEJ WM-Minimalista.
+          </p>
+        </article>
+
+        <article class="info-tarjeta">
+          <div class="info-icono" aria-hidden="true">🛡️</div>
+
+          <h3>Verificación</h3>
+
+          <p>
+            Incluiremos información para comprobar
+            la integridad de los archivos descargados.
+          </p>
+        </article>
+
+        <article class="info-tarjeta">
+          <div class="info-icono" aria-hidden="true">📖</div>
+
+          <h3>Guía de instalación</h3>
+
+          <p>
+            Tendrás instrucciones para preparar
+            el medio de instalación y configurar
+            SUSEJ Linux.
+          </p>
+        </article>
+      </div>
+
+      <div class="enlace-guia">
+        <a href="/instalacion" class="boton">
+          Consultar guía de instalación →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENSAJE FINAL -->
+  <section class="final">
+    <p class="etiqueta">EL FUTURO DE SUSEJ</p>
+
+    <h2>
+      Tu sistema. <span>Tu estilo.</span>
+    </h2>
+
+    <p>
+      Seguimos desarrollando SUSEJ Linux para
+      ofrecerte dos experiencias diferentes
+      con una misma identidad.
+    </p>
+
+    <a href="/blog" class="boton">
+      Seguir el desarrollo →
+    </a>
+  </section>
+</Layout>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  /* PRESENTACIÓN */
+
+  .intro {
+    text-align: center;
+    padding: 95px 20px 80px;
+    background: radial-gradient(
+      ellipse at top,
+      #202047,
+      #090d16 70%
+    );
+  }
+
+  .etiqueta {
+    color: #a99cff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+
+  h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    margin: 25px 0;
+    color: #f5f7ff;
+  }
+
+  h1 span,
+  .final h2 span {
+    color: #a99cff;
+  }
+
+  .intro-descripcion {
+    max-width: 620px;
+    margin: auto;
+    color: #aeb8cc;
+    line-height: 1.8;
+    font-size: 18px;
+  }
+
+  .estado-general {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding: 12px 20px;
+    background: #1a2234;
+    border: 1px solid #343e57;
+    border-radius: 30px;
+    color: #f5c46b;
+    font-size: 14px;
+  }
+
+  .punto {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #f5c46b;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* CONTENIDO PRINCIPAL */
+
+  .contenedor {
+    max-width: 1150px;
+    margin: auto;
+    padding: 70px 24px 100px;
+  }
+
+  .encabezado {
+    text-align: center;
+  }
+
+  .encabezado h2 {
+    font-size: clamp(29px, 4vw, 38px);
+    margin: 15px 0;
+    color: #f5f7ff;
+  }
+
+  .encabezado > p:last-child {
+    color: #aeb8cc;
+    line-height: 1.7;
+  }
+
+  /* TARJETAS */
+
+  .tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 45px;
+  }
+
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 16px;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .tarjeta:hover {
+    transform: translateY(-5px);
+    border-color: #7965f5;
+  }
+
+  .icono {
+    font-size: 45px;
+    color: #a99cff;
+  }
+
+  .tarjeta h3 {
+    font-size: 29px;
+    margin: 20px 0 8px;
+    color: #f5f7ff;
+  }
+
+  .tipo {
+    color: #a99cff;
+    margin: 0 0 15px;
+  }
+
+  .descripcion {
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  .caracteristicas {
+    padding-left: 20px;
+    margin: 15px 0 25px;
+    flex-grow: 1;
+  }
+
+  .caracteristicas li {
+    color: #c4cad8;
+    margin-bottom: 13px;
+    line-height: 1.5;
+  }
+
+  .caracteristicas li::marker {
+    color: #a99cff;
+  }
+
+  /* ESTADO */
+
+  .estado {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #f5c46b;
+    font-size: 14px;
+    margin: 15px 0 25px;
+  }
+
+  /* BOTONES */
+
+  button {
+    width: 100%;
+    padding: 16px;
+    background: #343b50;
+    color: #aeb8cc;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: not-allowed;
+  }
+
+  .enlace-edicion {
+    display: block;
+    margin-top: 20px;
+    color: #a99cff;
+    text-decoration: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .enlace-edicion:hover {
+    color: #c5bbff;
+    text-decoration: underline;
+  }
+
+  .boton {
+    display: inline-block;
+    padding: 15px 25px;
+    background: #7965f5;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+
+  .boton:hover {
+    background: #9788ff;
+  }
+
+  .boton:focus-visible,
+  .enlace-edicion:focus-visible {
+    outline: 2px solid #a99cff;
+    outline-offset: 4px;
+  }
+
+  /* AVISO */
+
+  .aviso {
+    margin-top: 55px;
+    padding: 45px 30px;
+    text-align: center;
+    background: #101624;
+    border: 1px solid #293247;
+    border-radius: 16px;
+  }
+
+  .aviso-icono {
+    font-size: 40px;
+    margin-bottom: 15px;
+  }
+
+  .aviso h2 {
+    font-size: clamp(25px, 4vw, 32px);
+    color: #f5f7ff;
+  }
+
+  .aviso p {
+    max-width: 650px;
+    margin: 15px auto;
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  .aviso .boton {
+    margin-top: 25px;
+  }
+
+  /* INFORMACIÓN */
+
+  .informacion {
+    padding: 95px 24px;
+    background: #101624;
+    border-top: 1px solid #293247;
+    border-bottom: 1px solid #293247;
+  }
+
+  .informacion-interior {
+    max-width: 1150px;
+    margin: auto;
+  }
+
+  .informacion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 45px;
+  }
+
+  .info-tarjeta {
+    padding: 35px;
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 14px;
+  }
+
+  .info-icono {
+    font-size: 38px;
+    margin-bottom: 20px;
+  }
+
+  .info-tarjeta h3 {
+    font-size: 21px;
+    color: #f5f7ff;
+  }
+
+  .info-tarjeta p {
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  .enlace-guia {
+    margin-top: 45px;
+    text-align: center;
+  }
+
+  /* MENSAJE FINAL */
+
+  .final {
+    padding: 95px 24px;
+    text-align: center;
+    background: radial-gradient(
+      ellipse at top,
+      #202047,
+      #090d16 75%
+    );
+  }
+
+  .final h2 {
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 20px 0;
+    color: #f5f7ff;
+  }
+
+  .final > p:not(.etiqueta) {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  /* ADAPTACIÓN A TABLETAS */
+
+  @media (max-width: 900px) {
+    .informacion-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ADAPTACIÓN A CELULARES */
+
+  @media (max-width: 700px) {
+    .tarjetas,
+    .informacion-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .tarjeta {
+      padding: 28px;
+    }
+
+    .intro {
+      padding: 70px 20px 60px;
+    }
+
+    .contenedor {
+      padding: 55px 20px 75px;
+    }
+
+    .informacion,
+    .final {
+      padding: 70px 20px;
+    }
+
+    .info-tarjeta {
+      padding: 28px;
+    }
+
+    .aviso {
+      padding: 35px 22px;
+    }
+  }
+</style>

@@ -1,0 +1,354 @@
+
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  titulo="SUSEJ WM-Minimalista | SUSEJ Linux"
+  descripcion="Conoce SUSEJ WM-Minimalista, la edición ligera y personalizable de SUSEJ Linux."
+>
+  <!-- PRESENTACIÓN PRINCIPAL -->
+  <section class="intro">
+    <p class="etiqueta">EDICIONES · SUSEJ LINUX</p>
+
+    <h1>Conoce <span>SUSEJ WM.</span></h1>
+
+    <p class="descripcion">
+      Una experiencia Linux minimalista, ligera y
+      personalizable, enfocada en la productividad
+      y en ofrecer un entorno de trabajo eficiente.
+    </p>
+
+    <div class="estado">
+      <span class="punto"></span>
+      Proyecto en desarrollo
+    </div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <section class="contenido">
+    <a href="/blog" class="volver">
+      ← Volver al Blog
+    </a>
+
+    <div class="presentacion">
+      <div class="simbolo">⌘</div>
+
+      <h2>¿Qué es SUSEJ WM-Minimalista?</h2>
+
+      <p>
+        SUSEJ WM-Minimalista es una de las dos ediciones
+        del proyecto SUSEJ Linux. Su objetivo es ofrecer
+        un entorno ligero, flexible y enfocado en la
+        productividad.
+      </p>
+
+      <p>
+        Esta edición está pensada para usuarios que
+        prefieren una experiencia minimalista, con
+        mayor control sobre la organización y
+        personalización de su espacio de trabajo.
+      </p>
+    </div>
+
+    <!-- CARACTERÍSTICAS -->
+    <div class="caracteristicas">
+      <p class="etiqueta">EXPERIENCIA MINIMALISTA</p>
+      <h2>Características principales</h2>
+
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <div class="icono">⚡</div>
+          <h3>Ligereza</h3>
+          <p>
+            Una propuesta orientada a reducir el consumo
+            de recursos y mantener una experiencia ágil.
+          </p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="icono">⌨️</div>
+          <h3>Productividad</h3>
+          <p>
+            Un entorno de trabajo pensado para facilitar
+            la organización de ventanas y las tareas diarias.
+          </p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="icono">🎨</div>
+          <h3>Personalización</h3>
+          <p>
+            Una experiencia que busca permitir adaptar
+            el escritorio a las preferencias del usuario.
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <!-- COMPARACIÓN -->
+    <div class="comparacion">
+      <h2>Dos ediciones, una misma identidad</h2>
+
+      <p>
+        SUSEJ Linux ofrece dos propuestas diferentes:
+        SUSEJ DE, orientada a un escritorio completo,
+        y SUSEJ WM, enfocada en una experiencia
+        minimalista y personalizable.
+      </p>
+
+      <a href="/publicaciones/SUSEJ-DE" class="enlace">
+        Conocer SUSEJ DE →
+      </a>
+    </div>
+
+    <!-- DESARROLLO -->
+    <div class="desarrollo">
+      <p class="etiqueta">NUESTRO PROGRESO</p>
+
+      <h2>SUSEJ WM está en desarrollo</h2>
+
+      <p>
+        Estamos preparando esta edición minimalista
+        de SUSEJ Linux. Próximamente compartiremos
+        novedades, avances y capturas de su entorno.
+      </p>
+
+      <p>
+        La imagen ISO estará disponible cuando
+        finalicen las pruebas correspondientes.
+      </p>
+
+      <a href="/descargas" class="boton">
+        Consultar descargas →
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  .intro {
+    padding: 95px 20px 85px;
+    text-align: center;
+    background: radial-gradient(
+      ellipse at top,
+      #202047,
+      #090d16 70%
+    );
+  }
+
+  .etiqueta {
+    color: #a99cff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+
+  h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    margin: 25px 0;
+    color: #f5f7ff;
+  }
+
+  h1 span {
+    color: #a99cff;
+  }
+
+  .descripcion {
+    max-width: 700px;
+    margin: auto;
+    color: #aeb8cc;
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  .estado {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 35px;
+    color: #a99cff;
+    font-size: 14px;
+  }
+
+  .punto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #a99cff;
+  }
+
+  .contenido {
+    max-width: 1150px;
+    margin: auto;
+    padding: 50px 24px 100px;
+  }
+
+  .volver {
+    display: inline-block;
+    margin-bottom: 65px;
+    color: #a99cff;
+    text-decoration: none;
+  }
+
+  .volver:hover {
+    color: white;
+  }
+
+  .presentacion {
+    max-width: 850px;
+    margin: 0 auto 90px;
+    text-align: center;
+  }
+
+  .simbolo {
+    font-size: 65px;
+    color: #a99cff;
+    margin-bottom: 25px;
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 38px);
+    color: #f5f7ff;
+  }
+
+  .presentacion p,
+  .comparacion p {
+    color: #aeb8cc;
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .caracteristicas {
+    text-align: center;
+    margin-bottom: 90px;
+  }
+
+  .tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 45px;
+  }
+
+  .tarjeta {
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 16px;
+    padding: 35px 25px;
+    text-align: left;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .tarjeta:hover {
+    transform: translateY(-5px);
+    border-color: #7965f5;
+  }
+
+  .icono {
+    font-size: 40px;
+    margin-bottom: 25px;
+  }
+
+  h3 {
+    font-size: 22px;
+    color: #f5f7ff;
+  }
+
+  .tarjeta p {
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  .comparacion {
+    max-width: 850px;
+    margin: 0 auto 90px;
+    padding: 45px 30px;
+    text-align: center;
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 16px;
+  }
+
+  .enlace {
+    display: inline-block;
+    margin-top: 15px;
+    color: #a99cff;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .enlace:hover {
+    color: white;
+  }
+
+  .desarrollo {
+    padding: 65px 35px;
+    background: #101624;
+    border: 1px solid #293247;
+    border-radius: 18px;
+    text-align: center;
+  }
+
+  .desarrollo p:not(.etiqueta) {
+    max-width: 650px;
+    margin: 20px auto;
+    color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  .boton {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 16px 28px;
+    background: #7965f5;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+
+  .boton:hover {
+    background: #9788ff;
+  }
+
+  @media (max-width: 900px) {
+    .tarjetas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .intro {
+      padding: 70px 20px;
+    }
+
+    .contenido {
+      padding: 35px 20px 75px;
+    }
+
+    .tarjetas {
+      grid-template-columns: 1fr;
+    }
+
+    .tarjeta {
+      padding: 28px;
+    }
+
+    .comparacion {
+      padding: 35px 22px;
+    }
+
+    .desarrollo {
+      padding: 40px 22px;
+    }
+  }
+</style>
