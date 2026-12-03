@@ -1,4 +1,3 @@
-
 ---
 import Layout from '../layouts/Layout.astro';
 
@@ -30,70 +29,25 @@ const ediciones = [
 ];
 
 const requisitos = [
-  {
-    icono: "⚙️",
-    titulo: "Procesador",
-    detalle: "Pendiente de validación",
-    descripcion: "Se confirmarán las arquitecturas compatibles."
-  },
-  {
-    icono: "🧠",
-    titulo: "Memoria RAM",
-    detalle: "Pendiente de validación",
-    descripcion: "Se publicarán los requisitos para cada edición."
-  },
-  {
-    icono: "💾",
-    titulo: "Almacenamiento",
-    detalle: "Pendiente de validación",
-    descripcion: "Se indicará el espacio necesario para instalar SUSEJ."
-  },
-  {
-    icono: "🖥️",
-    titulo: "Compatibilidad",
-    detalle: "Pruebas pendientes",
-    descripcion: "Se verificarán los equipos y modos de arranque compatibles."
-  }
+  { icono: "⚙️", titulo: "Procesador", detalle: "64 bits · 2 / 4 núcleos", descripcion: "Mínimo estimado: 2 núcleos. Recomendado estimado: 4 núcleos." },
+  { icono: "🧠", titulo: "Memoria RAM", detalle: "4 GB / 8 GB", descripcion: "Mínimo y recomendado estimados, respectivamente." },
+  { icono: "💾", titulo: "Almacenamiento", detalle: "Pendiente de validación", descripcion: "Espacio de instalación en disco pendiente. USB estimado: 4 GB mínimo y 8 GB recomendado." },
+  { icono: "🖥️", titulo: "Compatibilidad", detalle: "Wayland · Intel o AMD", descripcion: "Gráficos compatibles con Wayland; Intel o AMD recomendados según el equipo. NVIDIA y PC real pendientes de prueba." }
 ];
 
 const pasos = [
-  {
-    numero: "01",
-    titulo: "Descarga SUSEJ Linux",
-    descripcion:
-      "Cuando se publiquen las imágenes ISO, podrás elegir SUSEJ DE o SUSEJ WM-Minimalista."
-  },
-  {
-    numero: "02",
-    titulo: "Prepara tu memoria USB",
-    descripcion:
-      "Utiliza una herramienta de creación de USB de arranque compatible con la imagen oficial."
-  },
-  {
-    numero: "03",
-    titulo: "Inicia desde el USB",
-    descripcion:
-      "Configura el arranque de tu computadora para iniciar desde el dispositivo preparado."
-  },
-  {
-    numero: "04",
-    titulo: "Instala SUSEJ Linux",
-    descripcion:
-      "Sigue el procedimiento oficial que publicaremos después de validar el instalador."
-  },
-  {
-    numero: "05",
-    titulo: "Disfruta tu sistema",
-    descripcion:
-      "Completa la configuración inicial y comienza a explorar tu edición de SUSEJ Linux."
-  }
+  { numero: "01", titulo: "Crea una máquina virtual", descripcion: "En VirtualBox, selecciona Arch Linux de 64 bits. Como punto de partida, utiliza 4 GB de RAM y 2 núcleos si tu equipo lo permite; son valores estimados." },
+  { numero: "02", titulo: "Configura el entorno virtual", descripcion: "Habilita EFI, selecciona el controlador gráfico VMSVGA y configura un solo monitor. Utiliza una máquina virtual de pruebas sin discos físicos conectados." },
+  { numero: "03", titulo: "Monta la ISO de prueba", descripcion: "Cuando dispongas del archivo susej-2026.12.03-shell0.2-x86_64.iso y hayas comprobado su integridad, móntalo como unidad óptica virtual. La descarga pública aún no está disponible." },
+  { numero: "04", titulo: "Arranca en modo Live", descripcion: "Inicia la máquina virtual y selecciona la opción «SUSEJ VirtualBox (noapic)». Según el equipo, el escritorio se abre automáticamente sin solicitar usuario ni contraseña." },
+  { numero: "05", titulo: "Explora el escritorio", descripcion: "La aplicación de bienvenida aparece en el primer inicio según la documentación. Explora el entorno sin ejecutar el instalador. Los cambios de la sesión Live pueden perderse al apagar." }
 ];
 
 const preguntas = [
   {
     pregunta: "¿SUSEJ Linux ya está disponible?",
     respuesta:
-      "Todavía no. Ambas ediciones se encuentran en desarrollo y sus imágenes ISO se publicarán cuando finalicen las pruebas."
+      "No hay descargas públicas disponibles. El equipo reporta una ISO experimental de SUSEJ WM (shell0.2); SUSEJ DE continúa en desarrollo."
   },
   {
     pregunta: "¿Qué diferencia existe entre SUSEJ DE y WM?",
@@ -101,9 +55,9 @@ const preguntas = [
       "SUSEJ DE está orientado a un escritorio completo, mientras que SUSEJ WM-Minimalista prioriza una experiencia ligera y personalizable."
   },
   {
-    pregunta: "¿Puedo instalar SUSEJ en VirtualBox?",
+    pregunta: "¿Puedo probar SUSEJ WM en VirtualBox?",
     respuesta:
-      "La instalación en máquinas virtuales forma parte de las pruebas previstas. Publicaremos instrucciones verificadas cuando estén disponibles."
+      "El equipo reporta arranque Live en VirtualBox con EFI y VMSVGA. La instalación completa del escritorio SUSEJ en disco no está verificada. La ISO aún no está disponible públicamente."
   },
   {
     pregunta: "¿La instalación puede borrar mis archivos?",
@@ -115,22 +69,21 @@ const preguntas = [
 
 <Layout
   titulo="Instalación | SUSEJ Linux"
-  descripcion="Guía de instalación, requisitos y preparación de SUSEJ Linux DE y WM-Minimalista."
+  descripcion="Guía preliminar de arranque Live en VirtualBox y requisitos estimados de SUSEJ WM; instalación en disco pendiente."
 >
   <!-- PRESENTACIÓN -->
   <section class="intro">
-    <p class="etiqueta">GUÍA OFICIAL</p>
+    <p class="etiqueta">GUÍA PRELIMINAR</p>
 
-    <h1>Instala <span>SUSEJ.</span></h1>
+    <h1>Prueba <span>SUSEJ.</span></h1>
 
     <p class="intro-descripcion">
       Prepárate para descubrir SUSEJ Linux.
-      Conoce nuestras dos ediciones y los pasos
-      necesarios para preparar tu instalación.
+      Conoce nuestras dos ediciones y la guía preliminar de arranque Live de SUSEJ WM. La instalación completa sigue pendiente.
     </p>
 
-    <a href="#ediciones" class="boton">
-      Comenzar →
+    <a href="#guia" class="boton">
+      Ver guía de VirtualBox →
     </a>
   </section>
 
@@ -176,10 +129,9 @@ const preguntas = [
     <div class="seccion-interior">
       <div class="encabezado">
         <p class="etiqueta">ANTES DE COMENZAR</p>
-        <h2>Requisitos del sistema</h2>
+        <h2>Requisitos estimados · SUSEJ WM</h2>
         <p>
-          Estamos verificando los requisitos de hardware
-          para nuestras dos ediciones.
+          Estimaciones del equipo para shell0.2, sin pruebas de rendimiento suficientes. Los requisitos de SUSEJ DE siguen pendientes.
         </p>
       </div>
 
@@ -200,8 +152,7 @@ const preguntas = [
       </div>
 
       <p class="nota">
-        Los requisitos mínimos y recomendados se
-        publicarán después de realizar pruebas reales.
+        Estos valores no constituyen requisitos validados ni garantizan compatibilidad.
       </p>
     </div>
   </section>
@@ -210,11 +161,10 @@ const preguntas = [
   <section class="guia" id="guia">
     <div class="seccion-interior">
       <div class="encabezado">
-        <p class="etiqueta">PROCESO DE INSTALACIÓN</p>
-        <h2>Instalación paso a paso</h2>
+        <p class="etiqueta">ARRANQUE EN MODO LIVE</p>
+        <h2>Prueba SUSEJ WM en VirtualBox</h2>
         <p>
-          Conoce las etapas generales para preparar
-          e instalar SUSEJ Linux.
+          Guía preliminar basada en el procedimiento reportado por el equipo para shell0.2. No es una guía de instalación en disco.
         </p>
       </div>
 
@@ -232,16 +182,15 @@ const preguntas = [
       </div>
 
       <div class="aviso">
-        <strong>Guía en preparación</strong>
+        <strong>Advertencia: instalación no disponible como procedimiento validado</strong>
         <p>
-          Este es un resumen preliminar del proceso.
-          Las instrucciones técnicas definitivas estarán
-          disponibles después de probar las imágenes ISO
-          y el instalador de SUSEJ Linux.
+          Se reportan problemas de audio y franjas gráficas en VirtualBox. El acceso «Instalar SUSEJ» abre archinstall 4.5, que actualmente instala Arch Linux, no el escritorio personalizado SUSEJ. Puede borrar el disco seleccionado. No ejecutes el instalador durante esta prueba Live. Las pruebas en PC real y la instalación completa están pendientes.
         </p>
       </div>
     </div>
   </section>
+
+  <p class="nota" style="padding: 0 20px 35px;">Fuente: documentación del equipo SUSEJ, 3 de diciembre de 2026. Procedimiento reportado, pendiente de comprobación independiente.</p>
 
   <!-- PREPARACIÓN DEL USB -->
   <section class="usb">
@@ -252,9 +201,7 @@ const preguntas = [
         <h2>Prepara tu USB de arranque</h2>
 
         <p>
-          Para instalar SUSEJ Linux en un equipo físico,
-          se utilizará una imagen ISO oficial y una
-          memoria USB compatible.
+          El arranque desde USB y la instalación en equipos físicos todavía no se han validado. No recomendamos instalar esta versión experimental en un equipo de uso diario.
         </p>
 
         <p>
@@ -270,8 +217,8 @@ const preguntas = [
 
       <div class="usb-visual">
         <div class="usb-icono" aria-hidden="true">💾</div>
-        <h3>Imagen ISO oficial</h3>
-        <p>Disponible próximamente</p>
+        <h3>Imagen ISO de prueba</h3>
+        <p>Descarga pública pendiente</p>
         <span>Proyecto en desarrollo</span>
       </div>
     </div>
@@ -556,13 +503,13 @@ const preguntas = [
     max-width: 850px;
     margin: 35px auto 0;
     padding: 25px;
-    background: #1a2234;
-    border: 1px solid #343e57;
+    background: #292218;
+    border: 1px solid #81633b;
     border-radius: 12px;
   }
 
   .aviso strong {
-    color: #a99cff;
+    color: #f5c46b;
   }
 
   .aviso p {
@@ -760,5 +707,11 @@ const preguntas = [
     .pregunta {
       padding: 20px;
     }
+  }
+  .paso-informacion { min-width: 0; overflow-wrap: anywhere; }
+  #guia { scroll-margin-top: 90px; }
+  @media (prefers-reduced-motion: reduce) {
+    .tarjeta, .boton { transition: none; }
+    .tarjeta:hover { transform: none; }
   }
 </style>

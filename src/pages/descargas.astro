@@ -14,6 +14,11 @@ const ediciones = [
     version: null,
     tamano: null,
     sha256: null,
+    sha256Reportado: null,
+    archivoIso: null,
+    fechaIso: null,
+    paquetes: null,
+    modoLive: null,
     descarga: null,
     enlace: "/publicaciones/SUSEJ-DE",
     caracteristicas: [
@@ -29,16 +34,22 @@ const ediciones = [
       "Una experiencia ligera, enfocada en productividad y personalización.",
     icono: "⌘",
     imagen: "/imagenes/susej-wm/01-escritorio-fondo-original.png",
-    estado: "Vista preliminar disponible",
+    estado: "ISO de prueba reportada · Descarga pendiente",
     arquitectura: "x86_64 (64 bits)",
-    version: null,
-    tamano: null,
-    sha256: null,
+    version: "shell0.2 (experimental)",
+    tamano: "2,11 GB (2 113 830 912 bytes)",
+    sha256: null, // Solo se completa tras verificar el archivo recibido.
+    sha256Reportado: "8ae4350a34836f0edaa6766b9159f3b038f9c33bf535dafc7e76b397a93e4209",
+    archivoIso: "susej-2026.12.03-shell0.2-x86_64.iso",
+    fechaIso: "3 de diciembre de 2026",
+    paquetes: 763,
+    modoLive: "Arranque reportado en VirtualBox",
     descarga: null,
     enlace: "/publicaciones/SUSEJ-WM",
     caracteristicas: [
       "Base Arch Linux",
-      "Hyprland sobre Wayland",
+      "Hyprland 0.57.2 sobre Wayland",
+      "Interfaz susej-shell con Quickshell 0.3.2",
       "Gestor de paquetes Pacman",
       "Escritorio personalizable",
       "Terminal Kitty y shell Zsh"
@@ -86,7 +97,7 @@ const ediciones = [
           <div class="portada-edicion">
             {edicion.imagen ? (
               <a href={`${edicion.enlace}#galeria`} aria-label="Explorar galería de SUSEJ WM">
-                <img src={edicion.imagen} alt="Escritorio preliminar de SUSEJ WM" loading="lazy" decoding="async" />
+                <img src={edicion.imagen} alt="Vista previa de desarrollo de SUSEJ WM" loading="lazy" decoding="async" />
               </a>
             ) : (
               <div class="portada-pendiente">
@@ -96,6 +107,7 @@ const ediciones = [
             )}
           </div>
 
+          {edicion.imagen && <p class="nota-captura">Vista previa de desarrollo; no certifica el contenido de la ISO.</p>}
           <h3>{edicion.nombre}</h3>
 
           <p class="tipo">{edicion.tipo}</p>
@@ -115,11 +127,25 @@ const ediciones = [
 
           <dl class="ficha-iso">
             <div><dt>Arquitectura</dt><dd>{edicion.arquitectura}</dd></div>
-            <div><dt>Versión oficial</dt><dd>{edicion.version ?? "Por confirmar"}</dd></div>
-            <div><dt>Tamaño de ISO</dt><dd>{edicion.tamano ?? "Pendiente"}</dd></div>
-            <div><dt>SHA-256</dt><dd>{edicion.sha256 ?? "Pendiente"}</dd></div>
+            <div><dt>Versión reportada</dt><dd>{edicion.version ?? "Por confirmar"}</dd></div>
+            <div><dt>Tamaño de ISO reportado</dt><dd>{edicion.tamano ?? "Pendiente"}</dd></div>
+            <div><dt>SHA-256</dt><dd>{edicion.sha256 ?? (edicion.sha256Reportado ? "Recibido, sin verificar" : "Pendiente")}</dd></div>
+            {edicion.archivoIso && <div><dt>Archivo ISO</dt><dd>{edicion.archivoIso}</dd></div>}
+            {edicion.fechaIso && <div><dt>Fecha de creación</dt><dd>{edicion.fechaIso}</dd></div>}
+            {edicion.paquetes && <div><dt>Paquetes reportados</dt><dd>{edicion.paquetes}</dd></div>}
+            {edicion.modoLive && <div><dt>Modo Live</dt><dd>{edicion.modoLive}</dd></div>}
           </dl>
 
+          {edicion.sha256Reportado && (
+            <details class="hash-reportado">
+              <summary>Consultar SHA-256 reportado</summary>
+              <code>{edicion.sha256Reportado}</code>
+              <p>Dato proporcionado por el equipo. Debe recalcularse sobre la ISO recibida antes de publicar la descarga.</p>
+            </details>
+          )}
+          {edicion.archivoIso && (
+            <p class="aviso-prueba">Versión experimental: se reportan problemas de audio y franjas gráficas en VirtualBox. La instalación completa de SUSEJ en disco no está verificada; archinstall instala Arch Linux y puede borrar el disco seleccionado.</p>
+          )}
           {edicion.descarga && edicion.sha256 && edicion.version && edicion.tamano ? (
             <a href={edicion.descarga} class="boton descargar">Descargar ISO ↓</a>
           ) : (
@@ -142,9 +168,7 @@ const ediciones = [
 
       <h2>Estamos preparando SUSEJ Linux</h2>
       <p>
-        Ya puedes explorar la presentación visual preliminar de SUSEJ WM.
-        Sus características técnicas observadas no constituyen requisitos mínimos
-        ni una certificación de compatibilidad de instalación.
+        Ya puedes explorar la vista previa de SUSEJ WM y consultar los datos reportados de shell0.2. La ISO de prueba aún no ha sido recibida por el equipo web. Los requisitos son estimados y no certifican compatibilidad de instalación.
       </p>
 
       <p>
@@ -615,6 +639,13 @@ const ediciones = [
     .tarjeta, .boton { transition: none; }
     .tarjeta:hover { transform: none; }
   }
+
+  .nota-captura { color: #aeb8cc; font-size: 12px; line-height: 1.6; margin: 10px 0 0; }
+  .hash-reportado { margin: 0 0 18px; padding: 14px; border: 1px solid #393450; border-radius: 10px; color: #c4baff; font-size: 13px; }
+  .hash-reportado summary { cursor: pointer; font-weight: bold; }
+  .hash-reportado code { display: block; margin-top: 12px; overflow-wrap: anywhere; color: #f5f7ff; }
+  .hash-reportado p { color: #aeb8cc; line-height: 1.7; }
+  .aviso-prueba { margin: 0 0 20px; padding: 14px; border: 1px solid #795c37; border-radius: 10px; background: #29231b; color: #f5c46b; font-size: 13px; line-height: 1.7; }
 
   /* ADAPTACIÓN A TABLETAS */
 

@@ -1,4 +1,3 @@
-
 ---
 import Layout from '../../layouts/Layout.astro';
 
@@ -65,7 +64,14 @@ const capturas = [
 const especificaciones = [
   { nombre: 'Distribución base', valor: 'Arch Linux' },
   { nombre: 'Arquitectura', valor: 'x86_64 (64 bits)' },
-  { nombre: 'Compositor', valor: 'Hyprland' },
+  { nombre: 'Compositor', valor: 'Hyprland 0.57.2' },
+  { nombre: 'Versión de prueba', valor: 'shell0.2' },
+  { nombre: 'Interfaz propia', valor: 'susej-shell' },
+  { nombre: 'Tecnología de interfaz', valor: 'Quickshell 0.3.2' },
+  { nombre: 'Kernel reportado', valor: 'Linux 7.3.6' },
+  { nombre: 'Idioma', valor: 'Español' },
+  { nombre: 'Paquetes reportados', valor: '763' },
+  { nombre: 'Zona horaria', valor: 'America/La_Paz' },
   { nombre: 'Protocolo gráfico', valor: 'Wayland' },
   { nombre: 'Terminal', valor: 'Kitty' },
   { nombre: 'Shell', valor: 'Zsh' },
@@ -86,7 +92,7 @@ const especificaciones = [
 
     <h1>Conoce <span>SUSEJ WM.</span></h1>
 
-    <p class="lema">Your desktop, your style.</p>
+    <p class="lema">Tu escritorio, tu estilo.</p>
 
     <p class="descripcion">
       Una experiencia Linux moderna, minimalista y
@@ -97,7 +103,7 @@ const especificaciones = [
 
     <div class="estado">
       <span class="punto"></span>
-      Vista preliminar · En desarrollo
+      shell0.2 · Versión de prueba · En desarrollo
     </div>
 
     <div class="acciones">
@@ -116,6 +122,7 @@ const especificaciones = [
         alt="Escritorio principal de SUSEJ WM-Minimalista"
         fetchpriority="high"
       />
+      <p class="pie-portada">Vista previa de desarrollo. No representa una ISO definitiva.</p>
     </div>
   </section>
 
@@ -147,6 +154,8 @@ const especificaciones = [
         Arch Linux y utiliza Hyprland sobre Wayland,
         ofreciendo una propuesta de escritorio orientada
         a la organización de ventanas y la personalización.
+        Su interfaz propia, susej-shell, está desarrollada con Quickshell
+        y busca ofrecer un escritorio en español adaptable a distintos tamaños de pantalla.
       </p>
 
     </div>
@@ -222,7 +231,7 @@ const especificaciones = [
 
     <section id="galeria" class="galeria">
 
-      <p class="etiqueta">CAPTURAS REALES DEL PROYECTO</p>
+      <p class="etiqueta">VISTA PREVIA DEL PROYECTO</p>
 
       <h2>Explora SUSEJ WM</h2>
 
@@ -231,6 +240,8 @@ const especificaciones = [
         opciones de personalización de nuestra edición
         minimalista.
       </p>
+
+      <div class="aviso">Estas imágenes muestran avances del proyecto. No se ha confirmado que todas correspondan a la ISO actual. Algunas aplicaciones visibles pueden no estar incluidas en ella.</div>
 
       <p class="instruccion">
         Selecciona una imagen para ampliarla.
@@ -312,12 +323,123 @@ const especificaciones = [
       </div>
 
       <div class="aviso">
-        Las especificaciones corresponden al avance
-        actual del proyecto. Los requisitos mínimos,
-        la versión oficial y la compatibilidad de
-        instalación están pendientes de confirmación.
+        Datos proporcionados por el equipo para shell0.2. No constituyen una verificación independiente de la ISO. Los requisitos reales y la instalación completa siguen pendientes.
       </div>
 
+    </section>
+
+    <!-- FUNCIONES, TEMAS Y ESTADO TÉCNICO -->
+    <section id="funciones" class="bloque-doc">
+      <p class="etiqueta">SUSEJ-SHELL</p>
+      <h2>Un escritorio con identidad propia</h2>
+      <p class="subdescripcion">Funciones reportadas como operativas en la vista previa de desarrollo.</p>
+      <div class="especificaciones-grid">
+        {[
+          ['Barra superior y docks', 'Escritorios, reproductor, hora, notificaciones y docks adaptables.'],
+          ['Reloj y calendario', 'Tres estilos de reloj: Fino, Negrita y Geométrico; calendario y clima.'],
+          ['Monitor del sistema', 'Procesador, memoria, disco, red y procesos.'],
+          ['Lanzador y notificaciones', 'Búsqueda de aplicaciones, historial y modo No molestar.'],
+          ['Controles rápidos', 'Volumen, brillo, Wi-Fi, Bluetooth y batería.'],
+          ['Personalización', 'Temas, colores mediante Matugen y carrusel de fondos.'],
+          ['Multimedia', 'Panel multimedia integrado.'],
+          ['Diseño adaptable', 'Interfaz para pantallas pequeñas, medianas y grandes.']
+        ].map(([nombre, texto]) => (
+          <article class="tarjeta doc-tarjeta"><h3>{nombre}</h3><p>{texto}</p></article>
+        ))}
+      </div>
+      <div class="aviso">Pendientes de confirmar en la ISO: captura y grabación de pantalla, historial del portapapeles, vista de ventanas, modo noche, bloqueo, instalación de programas desde bienvenida y gestos del touchpad.</div>
+    </section>
+
+    <section id="temas" class="bloque-doc">
+      <p class="etiqueta">PERSONALIZACIÓN</p>
+      <h2>Cuatro temas visuales</h2>
+      <div class="temas-grid">
+        {[
+          {nombre:'SUSEJ', descripcion:'Azul eléctrico y rojo', a:'#2f7bff', b:'#ff2d55'},
+          {nombre:'Aurora', descripcion:'Turquesa sobre azul polar', a:'#0e9aa0', b:'#3f7be0'},
+          {nombre:'Cumbre', descripcion:'Violeta de montaña', a:'#8552f2', b:'#d1478f'},
+          {nombre:'Brasa', descripcion:'Ámbar sobre carbón', a:'#c8641b', b:'#b8414a'}
+        ].map(tema => (
+          <article class="tarjeta doc-tarjeta">
+            <div class="muestra-tema" style={`background: linear-gradient(135deg, ${tema.a}, ${tema.b})`}></div>
+            <h3>{tema.nombre}</h3><p>{tema.descripcion}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="requisitos" class="bloque-doc">
+      <p class="etiqueta">ANTES DE PROBAR</p>
+      <h2>Requisitos estimados</h2>
+      <p class="subdescripcion">Estimaciones del equipo, sin pruebas de rendimiento suficientes.</p>
+      <div class="tabla-scroll"><table class="tabla-doc">
+        <thead><tr><th scope="col">Componente</th><th scope="col">Mínimo estimado</th><th scope="col">Recomendado estimado</th></tr></thead>
+        <tbody>{[
+          ['RAM','4 GB','8 GB'], ['Procesador','64 bits, 2 núcleos','64 bits, 4 núcleos'],
+          ['USB','4 GB','8 GB'], ['Gráficos','Compatibles con Wayland','Intel o AMD'],
+          ['Disco para instalación','Pendiente','Pendiente'], ['NVIDIA','Sin probar','Sin probar']
+        ].map(([a,b,c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section id="aplicaciones" class="bloque-doc">
+      <p class="etiqueta">SOFTWARE</p>
+      <h2>Aplicaciones y herramientas</h2>
+      <p class="subdescripcion">Selección de los 763 paquetes reportados para la ISO de prueba; no es un inventario completo.</p>
+      <div class="especificaciones-grid">
+        {[
+          ['Internet','Firefox, NetworkManager'], ['Archivos','Thunar'],
+          ['Terminal','Kitty, Zsh, tmux'], ['Multimedia','mpv, Cava, PipeWire, WirePlumber'],
+          ['Captura','grim, slurp, wf-recorder'], ['Escritorio','Hyprlock, Hyprsunset, Matugen, cliphist'],
+          ['Editores','Neovim, Vim, nano'], ['Desarrollo y red','Git, curl, wget, OpenSSH, rsync'],
+          ['Utilidades','btop, fastfetch, fzf, ripgrep, bat, tree'], ['Compresión','7zip, zip, unzip'],
+          ['Discos y rescate','archinstall, parted, Clonezilla, TestDisk'], ['Bluetooth y brillo','BlueZ, brightnessctl']
+        ].map(([nombre, texto]) => <article class="tarjeta doc-tarjeta"><h3>{nombre}</h3><p>{texto}</p></article>)}
+      </div>
+      <div class="aviso">La presencia de una aplicación en el centro de bienvenida o en el dock no garantiza que venga instalada. Brave no está incluido según la documentación recibida.</div>
+    </section>
+
+    <section id="atajos" class="bloque-doc">
+      <p class="etiqueta">PRODUCTIVIDAD</p>
+      <h2>Atajos de teclado</h2>
+      <p class="subdescripcion">Atajos documentados por el equipo; algunos dependen de funciones aún pendientes de confirmar en la ISO.</p>
+      <div class="tabla-scroll"><table class="tabla-doc">
+        <thead><tr><th scope="col">Atajo</th><th scope="col">Acción</th></tr></thead>
+        <tbody>{[
+          ['Super + Enter','Terminal'],['Super + D','Lanzador'],['Super + A','Controles rápidos'],['Super + W','Carrusel de fondos'],
+          ['Super + N','Notificaciones'],['Super + M','Monitor del sistema'],['Super + X','Menú de energía'],['Super + V','Portapapeles'],
+          ['Super + Tab','Ventanas abiertas'],['Super + E','Archivos'],['Super + B','Firefox'],['Super + Q','Cerrar ventana'],
+          ['Super + L','Bloquear'],['Super + 1…9','Cambiar de escritorio'],['Impr','Captura de pantalla']
+        ].map(([a,b]) => <tr><th scope="row"><kbd>{a}</kbd></th><td>{b}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section id="estado-tecnico" class="bloque-doc">
+      <p class="etiqueta">VERSIÓN EXPERIMENTAL</p>
+      <h2>Estado de la ISO shell0.2</h2>
+      <div class="especificaciones-grid">
+        <div class="dato"><span>Fecha de creación reportada</span><strong>3 de diciembre de 2026</strong></div>
+        <div class="dato"><span>Tamaño reportado</span><strong>2,11 GB</strong></div>
+        <div class="dato"><span>Arranque Live</span><strong>Reportado en VirtualBox</strong></div>
+        <div class="dato"><span>Pruebas en PC real</span><strong>Pendientes</strong></div>
+      </div>
+      <div class="aviso aviso-importante">Problemas conocidos: falta de audio y franjas gráficas en VirtualBox. No se ha probado la instalación completa. El acceso de instalación abre archinstall, que actualmente instala Arch Linux, no el escritorio personalizado SUSEJ, y puede borrar el disco seleccionado. La descarga pública todavía no está habilitada.</div>
+      <a href="/descargas" class="enlace">Consultar disponibilidad →</a>
+    </section>
+
+    <section id="codigo" class="bloque-doc">
+      <p class="etiqueta">DESARROLLO</p>
+      <h2>Código fuente y créditos</h2>
+      <p class="subdescripcion">El equipo utiliza Archiso, Hyprland, Quickshell (QML), Lua, Bash y Python. El repositorio indicado contiene una versión anterior según la documentación recibida.</p>
+      <a class="boton" href="https://github.com/jrsue774-rgb/SUSEJ.OS" target="_blank" rel="noopener noreferrer">Consultar repositorio de SUSEJ OS →</a>
+      <div class="tabla-scroll"><table class="tabla-doc">
+        <thead><tr><th scope="col">Componente</th><th scope="col">Licencia reportada</th><th scope="col">Uso</th></tr></thead>
+        <tbody>{[
+          ['MC-shell','MIT','Parte del monitor del sistema'],['MacShell','MIT','Referencia visual'],['Inter','SIL OFL 1.1','Tipografía'],
+          ['Michroma','SIL OFL 1.1','Reloj Geométrico'],['Symbols Nerd Font','MIT','Iconos'],['Papirus','GPL-3.0','Iconos de aplicaciones'],['Open-Meteo','CC BY 4.0','Datos del clima']
+        ].map(([a,b,c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table></div>
+      <div class="aviso">Créditos y licencias declarados por el equipo, pendientes de revisión. La licencia general de SUSEJ aún no está definida. Fuente: documentación del equipo recibida el 3 de diciembre de 2026.</div>
     </section>
 
     <!-- COMPARACIÓN DE EDICIONES -->
@@ -350,20 +472,18 @@ const especificaciones = [
       <h2>El futuro de SUSEJ WM</h2>
 
       <p>
-        Ya contamos con una primera presentación visual
-        de nuestro entorno minimalista. Continuamos
-        trabajando en su desarrollo y preparación.
+        La versión experimental shell0.2 cuenta con una documentación técnica inicial.
+        El equipo sigue trabajando en el audio, los gráficos y la instalación del escritorio en disco.
       </p>
 
       <div class="estado-descarga">
         <span class="punto"></span>
-        Imagen ISO pendiente de publicación
+        ISO de prueba reportada · Descarga no disponible
       </div>
 
       <p>
-        La descarga oficial y las instrucciones de
-        instalación estarán disponibles cuando
-        se completen las verificaciones correspondientes.
+        El archivo ISO aún no ha sido recibido ni verificado por el equipo web.
+        La descarga pública y la instalación completa quedan pendientes.
       </p>
 
       <a href="/descargas" class="boton">
@@ -848,6 +968,22 @@ const especificaciones = [
     border-radius: 10px;
   }
 
+  .pie-portada { color: #c4baff; font-size: 13px; margin: 12px 8px 5px; line-height: 1.6; }
+  .bloque-doc { text-align: center; margin-bottom: 90px; scroll-margin-top: 100px; min-width: 0; }
+  .doc-tarjeta { padding: 22px; min-width: 0; }
+  .doc-tarjeta h3 { margin: 0 0 10px; font-size: 19px; }
+  .doc-tarjeta p { margin: 0; }
+  .temas-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+  .muestra-tema { height: 76px; border-radius: 9px; margin-bottom: 16px; }
+  .tabla-scroll { overflow-x: auto; margin-top: 28px; border: 1px solid #293247; border-radius: 12px; }
+  .tabla-doc { width: 100%; border-collapse: collapse; text-align: left; background: #141b2a; color: #dce1ef; font-size: 15px; }
+  .tabla-doc th, .tabla-doc td { padding: 14px 16px; border-bottom: 1px solid #293247; line-height: 1.6; overflow-wrap: anywhere; }
+  .tabla-doc thead th { background: #25203d; color: #d5ceff; }
+  .tabla-doc tbody th { color: #c4baff; font-weight: 600; }
+  .tabla-doc tr:last-child > * { border-bottom: 0; }
+  kbd { font: inherit; background: #25203d; color: #e2dcff; padding: 3px 6px; border-radius: 5px; }
+  .aviso-importante { border-color: #9b7443; color: #f5d6a3; background: #252018; }
+  #visor { inset: 0; width: fit-content; }
   @media (max-width: 900px) {
     .tarjetas {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -855,6 +991,12 @@ const especificaciones = [
   }
 
   @media (max-width: 600px) {
+    .temas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bloque-doc { margin-bottom: 65px; }
+    .tabla-doc { font-size: 13px; }
+    .tabla-doc th, .tabla-doc td { padding: 10px 8px; }
+    .doc-tarjeta { padding: 16px; }
+
     .intro {
       padding: 65px 16px 40px;
     }
