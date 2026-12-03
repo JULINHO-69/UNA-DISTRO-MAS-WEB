@@ -1,68 +1,172 @@
 
 ---
 import Layout from '../../layouts/Layout.astro';
+
+const rutaImagenes = '/imagenes/susej-wm/';
+
+const capturas = [
+  {
+    archivo: '01-escritorio-fondo-original.png',
+    titulo: 'Escritorio SUSEJ WM',
+    descripcion: 'Vista principal del entorno de trabajo.'
+  },
+  {
+    archivo: '02-centro-bienvenida-aplicaciones.png',
+    titulo: 'Centro de bienvenida',
+    descripcion: 'Acceso a herramientas y aplicaciones del sistema.'
+  },
+  {
+    archivo: '03-selector-fondos-pantalla.png',
+    titulo: 'Fondos de pantalla',
+    descripcion: 'Personalización visual del escritorio.'
+  },
+  {
+    archivo: '04-panel-controles-rapidos.png',
+    titulo: 'Controles rápidos',
+    descripcion: 'Acceso a configuraciones y controles del sistema.'
+  },
+  {
+    archivo: '05-configuracion-apariencia.png',
+    titulo: 'Configuración de apariencia',
+    descripcion: 'Opciones para personalizar la experiencia visual.'
+  },
+  {
+    archivo: '06-escritorio-personalizado.png',
+    titulo: 'Tu escritorio, tu estilo',
+    descripcion: 'Una muestra de las posibilidades de personalización.'
+  },
+  {
+    archivo: '07-menu-aplicaciones.png',
+    titulo: 'Menú de aplicaciones',
+    descripcion: 'Acceso a los programas disponibles.'
+  },
+  {
+    archivo: '08-navegador-firefox.png',
+    titulo: 'Mozilla Firefox',
+    descripcion: 'Navegación web desde SUSEJ Linux.'
+  },
+  {
+    archivo: '09-monitor-sistema.png',
+    titulo: 'Monitor del sistema',
+    descripcion: 'Visualización de los recursos del equipo.'
+  },
+  {
+    archivo: '10-terminal-inicio-sistema.png',
+    titulo: 'Terminal SUSEJ',
+    descripcion: 'Información técnica del entorno de trabajo.'
+  },
+  {
+    archivo: '11-terminal-servicios-susej.png',
+    titulo: 'Servicios del sistema',
+    descripcion: 'Vista de las herramientas y servicios desde la terminal.'
+  }
+];
+
+const especificaciones = [
+  { nombre: 'Distribución base', valor: 'Arch Linux' },
+  { nombre: 'Arquitectura', valor: 'x86_64 (64 bits)' },
+  { nombre: 'Compositor', valor: 'Hyprland' },
+  { nombre: 'Protocolo gráfico', valor: 'Wayland' },
+  { nombre: 'Terminal', valor: 'Kitty' },
+  { nombre: 'Shell', valor: 'Zsh' },
+  { nombre: 'Gestor de paquetes', valor: 'Pacman' },
+  { nombre: 'Navegador web', valor: 'Mozilla Firefox' }
+];
 ---
 
 <Layout
   titulo="SUSEJ WM-Minimalista | SUSEJ Linux"
-  descripcion="Conoce SUSEJ WM-Minimalista, la edición ligera y personalizable de SUSEJ Linux."
+  descripcion="Descubre SUSEJ WM-Minimalista, una experiencia Linux personalizable basada en Arch Linux, Hyprland y Wayland."
 >
-  <!-- PRESENTACIÓN PRINCIPAL -->
+
+  <!-- PORTADA PRINCIPAL -->
+
   <section class="intro">
     <p class="etiqueta">EDICIONES · SUSEJ LINUX</p>
 
     <h1>Conoce <span>SUSEJ WM.</span></h1>
 
+    <p class="lema">Your desktop, your style.</p>
+
     <p class="descripcion">
-      Una experiencia Linux minimalista, ligera y
-      personalizable, enfocada en la productividad
-      y en ofrecer un entorno de trabajo eficiente.
+      Una experiencia Linux moderna, minimalista y
+      personalizable. Diseñada para quienes buscan
+      productividad, libertad y control sobre su
+      entorno de trabajo.
     </p>
 
     <div class="estado">
       <span class="punto"></span>
-      Proyecto en desarrollo
+      Vista preliminar · En desarrollo
+    </div>
+
+    <div class="acciones">
+      <a href="#galeria" class="boton">
+        Explorar escritorio
+      </a>
+
+      <a href="#especificaciones" class="boton secundario">
+        Características técnicas
+      </a>
+    </div>
+
+    <div class="portada">
+      <img
+        src={`${rutaImagenes}01-escritorio-fondo-original.png`}
+        alt="Escritorio principal de SUSEJ WM-Minimalista"
+        fetchpriority="high"
+      />
     </div>
   </section>
 
-  <!-- CONTENIDO -->
   <section class="contenido">
+
     <a href="/blog" class="volver">
       ← Volver al Blog
     </a>
 
+    <!-- PRESENTACIÓN -->
+
     <div class="presentacion">
+
       <div class="simbolo">⌘</div>
+
+      <p class="etiqueta">LIBERTAD Y PERSONALIZACIÓN</p>
 
       <h2>¿Qué es SUSEJ WM-Minimalista?</h2>
 
       <p>
         SUSEJ WM-Minimalista es una de las dos ediciones
         del proyecto SUSEJ Linux. Su objetivo es ofrecer
-        un entorno ligero, flexible y enfocado en la
+        un entorno flexible, moderno y enfocado en la
         productividad.
       </p>
 
       <p>
-        Esta edición está pensada para usuarios que
-        prefieren una experiencia minimalista, con
-        mayor control sobre la organización y
-        personalización de su espacio de trabajo.
+        La versión preliminar presentada está basada en
+        Arch Linux y utiliza Hyprland sobre Wayland,
+        ofreciendo una propuesta de escritorio orientada
+        a la organización de ventanas y la personalización.
       </p>
+
     </div>
 
     <!-- CARACTERÍSTICAS -->
+
     <div class="caracteristicas">
+
       <p class="etiqueta">EXPERIENCIA MINIMALISTA</p>
-      <h2>Características principales</h2>
+
+      <h2>Diseñado para tu forma de trabajar</h2>
 
       <div class="tarjetas">
+
         <article class="tarjeta">
           <div class="icono">⚡</div>
           <h3>Ligereza</h3>
           <p>
-            Una propuesta orientada a reducir el consumo
-            de recursos y mantener una experiencia ágil.
+            Una propuesta orientada al uso eficiente
+            de los recursos del sistema.
           </p>
         </article>
 
@@ -70,8 +174,8 @@ import Layout from '../../layouts/Layout.astro';
           <div class="icono">⌨️</div>
           <h3>Productividad</h3>
           <p>
-            Un entorno de trabajo pensado para facilitar
-            la organización de ventanas y las tareas diarias.
+            Organización dinámica de ventanas mediante
+            un entorno de trabajo flexible.
           </p>
         </article>
 
@@ -79,15 +183,149 @@ import Layout from '../../layouts/Layout.astro';
           <div class="icono">🎨</div>
           <h3>Personalización</h3>
           <p>
-            Una experiencia que busca permitir adaptar
-            el escritorio a las preferencias del usuario.
+            Adapta la apariencia del escritorio a
+            tus preferencias y estilo de trabajo.
           </p>
         </article>
+
+        <article class="tarjeta">
+          <div class="icono">◈</div>
+          <h3>Hyprland</h3>
+          <p>
+            Un compositor dinámico que proporciona
+            una experiencia gráfica moderna.
+          </p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="icono">🖥️</div>
+          <h3>Wayland</h3>
+          <p>
+            Una tecnología gráfica moderna para
+            el entorno de escritorio Linux.
+          </p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="icono">📦</div>
+          <h3>Arch Linux</h3>
+          <p>
+            Una base Linux flexible con gestión
+            de paquetes mediante Pacman.
+          </p>
+        </article>
+
       </div>
     </div>
 
-    <!-- COMPARACIÓN -->
+    <!-- GALERÍA -->
+
+    <section id="galeria" class="galeria">
+
+      <p class="etiqueta">CAPTURAS REALES DEL PROYECTO</p>
+
+      <h2>Explora SUSEJ WM</h2>
+
+      <p class="subdescripcion">
+        Conoce el escritorio, las aplicaciones y las
+        opciones de personalización de nuestra edición
+        minimalista.
+      </p>
+
+      <p class="instruccion">
+        Selecciona una imagen para ampliarla.
+      </p>
+
+      <div class="galeria-grid">
+
+        {capturas.map((captura) => (
+          <button
+            type="button"
+            class="captura"
+            data-imagen={`${rutaImagenes}${captura.archivo}`}
+            data-titulo={captura.titulo}
+            aria-label={`Ampliar ${captura.titulo}`}
+          >
+            <div class="imagen-contenedor">
+              <img
+                src={`${rutaImagenes}${captura.archivo}`}
+                alt={captura.titulo}
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="ampliar">⤢</span>
+            </div>
+
+            <div class="captura-info">
+              <h3>{captura.titulo}</h3>
+              <p>{captura.descripcion}</p>
+            </div>
+          </button>
+        ))}
+
+      </div>
+
+    </section>
+
+    <!-- VISOR DE IMÁGENES -->
+
+    <dialog id="visor" aria-labelledby="visor-titulo">
+
+      <button
+        type="button"
+        id="cerrar-visor"
+        class="cerrar"
+        aria-label="Cerrar imagen"
+        autofocus
+      >
+        ×
+      </button>
+
+      <img id="visor-imagen" alt="" />
+
+      <p id="visor-titulo"></p>
+
+    </dialog>
+
+    <!-- ESPECIFICACIONES TÉCNICAS -->
+
+    <section id="especificaciones" class="especificaciones">
+
+      <p class="etiqueta">BAJO EL CAPÓ</p>
+
+      <h2>Características técnicas</h2>
+
+      <p class="subdescripcion">
+        Información identificada en la versión
+        preliminar presentada por el equipo.
+      </p>
+
+      <div class="especificaciones-grid">
+
+        {especificaciones.map((dato) => (
+          <div class="dato">
+            <span>{dato.nombre}</span>
+            <strong>{dato.valor}</strong>
+          </div>
+        ))}
+
+      </div>
+
+      <div class="aviso">
+        Las especificaciones corresponden al avance
+        actual del proyecto. Los requisitos mínimos,
+        la versión oficial y la compatibilidad de
+        instalación están pendientes de confirmación.
+      </div>
+
+    </section>
+
+    <!-- COMPARACIÓN DE EDICIONES -->
+
     <div class="comparacion">
+
+      <p class="etiqueta">ELIGE TU EXPERIENCIA</p>
+
       <h2>Dos ediciones, una misma identidad</h2>
 
       <p>
@@ -100,43 +338,87 @@ import Layout from '../../layouts/Layout.astro';
       <a href="/publicaciones/SUSEJ-DE" class="enlace">
         Conocer SUSEJ DE →
       </a>
+
     </div>
 
-    <!-- DESARROLLO -->
+    <!-- ESTADO DEL PROYECTO -->
+
     <div class="desarrollo">
+
       <p class="etiqueta">NUESTRO PROGRESO</p>
 
-      <h2>SUSEJ WM está en desarrollo</h2>
+      <h2>El futuro de SUSEJ WM</h2>
 
       <p>
-        Estamos preparando esta edición minimalista
-        de SUSEJ Linux. Próximamente compartiremos
-        novedades, avances y capturas de su entorno.
+        Ya contamos con una primera presentación visual
+        de nuestro entorno minimalista. Continuamos
+        trabajando en su desarrollo y preparación.
       </p>
 
+      <div class="estado-descarga">
+        <span class="punto"></span>
+        Imagen ISO pendiente de publicación
+      </div>
+
       <p>
-        La imagen ISO estará disponible cuando
-        finalicen las pruebas correspondientes.
+        La descarga oficial y las instrucciones de
+        instalación estarán disponibles cuando
+        se completen las verificaciones correspondientes.
       </p>
 
       <a href="/descargas" class="boton">
         Consultar descargas →
       </a>
+
     </div>
+
   </section>
+
 </Layout>
 
+<script>
+  const visor = document.querySelector<HTMLDialogElement>('#visor');
+  const imagen = document.querySelector<HTMLImageElement>('#visor-imagen');
+  const titulo = document.querySelector<HTMLElement>('#visor-titulo');
+  const cerrar = document.querySelector<HTMLButtonElement>('#cerrar-visor');
+
+  document.querySelectorAll<HTMLButtonElement>('.captura').forEach((captura) => {
+    captura.addEventListener('click', () => {
+      if (!visor || !imagen || !titulo) return;
+
+      imagen.src = captura.dataset.imagen || '';
+      imagen.alt = captura.dataset.titulo || '';
+      titulo.textContent = captura.dataset.titulo || '';
+
+      if (!visor.open) {
+        visor.showModal();
+      }
+    });
+  });
+
+  cerrar?.addEventListener('click', () => {
+    visor?.close();
+  });
+
+  visor?.addEventListener('click', (evento) => {
+    if (evento.target === visor) {
+      visor.close();
+    }
+  });
+</script>
+
 <style>
+
   * {
     box-sizing: border-box;
   }
 
   .intro {
-    padding: 95px 20px 85px;
+    padding: 95px 24px 65px;
     text-align: center;
     background: radial-gradient(
       ellipse at top,
-      #202047,
+      #25204e,
       #090d16 70%
     );
   }
@@ -150,7 +432,7 @@ import Layout from '../../layouts/Layout.astro';
 
   h1 {
     font-size: clamp(42px, 7vw, 75px);
-    margin: 25px 0;
+    margin: 25px 0 15px;
     color: #f5f7ff;
   }
 
@@ -158,29 +440,92 @@ import Layout from '../../layouts/Layout.astro';
     color: #a99cff;
   }
 
+  .lema {
+    color: #d5ceff;
+    font-size: clamp(19px, 3vw, 26px);
+    font-weight: bold;
+    margin-bottom: 25px;
+  }
+
   .descripcion {
-    max-width: 700px;
+    max-width: 750px;
     margin: auto;
     color: #aeb8cc;
     font-size: 18px;
     line-height: 1.8;
   }
 
-  .estado {
+  .estado,
+  .estado-descarga {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     gap: 10px;
-    margin-top: 35px;
-    color: #a99cff;
+    color: #c4baff;
     font-size: 14px;
+    margin-top: 30px;
   }
 
   .punto {
     width: 9px;
     height: 9px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: #a99cff;
+    box-shadow: 0 0 15px #7965f5;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .boton {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 16px 28px;
+    background: #7965f5;
+    color: white;
+    border: 1px solid #7965f5;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+  }
+
+  .boton:hover {
+    background: #9788ff;
+    transform: translateY(-3px);
+  }
+
+  .boton.secundario {
+    background: transparent;
+    color: #d5ceff;
+    border-color: #514875;
+  }
+
+  .boton.secundario:hover {
+    background: #25203d;
+  }
+
+  .portada {
+    max-width: 1080px;
+    margin: 55px auto 0;
+    padding: 9px;
+    background: #141324;
+    border: 1px solid #514875;
+    border-radius: 20px;
+    box-shadow: 0 15px 60px #00000070;
+  }
+
+  .portada img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 13px;
   }
 
   .contenido {
@@ -196,7 +541,8 @@ import Layout from '../../layouts/Layout.astro';
     text-decoration: none;
   }
 
-  .volver:hover {
+  .volver:hover,
+  .enlace:hover {
     color: white;
   }
 
@@ -209,16 +555,23 @@ import Layout from '../../layouts/Layout.astro';
   .simbolo {
     font-size: 65px;
     color: #a99cff;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
   }
 
   h2 {
     font-size: clamp(28px, 4vw, 38px);
     color: #f5f7ff;
+    margin: 20px 0;
   }
 
-  .presentacion p,
-  .comparacion p {
+  h3 {
+    font-size: 22px;
+    color: #f5f7ff;
+  }
+
+  .presentacion p:not(.etiqueta),
+  .comparacion p:not(.etiqueta),
+  .subdescripcion {
     color: #aeb8cc;
     font-size: 17px;
     line-height: 1.9;
@@ -226,7 +579,7 @@ import Layout from '../../layouts/Layout.astro';
 
   .caracteristicas {
     text-align: center;
-    margin-bottom: 90px;
+    margin-bottom: 100px;
   }
 
   .tarjetas {
@@ -242,9 +595,7 @@ import Layout from '../../layouts/Layout.astro';
     border-radius: 16px;
     padding: 35px 25px;
     text-align: left;
-    transition:
-      transform 0.3s ease,
-      border-color 0.3s ease;
+    transition: 0.3s ease;
   }
 
   .tarjeta:hover {
@@ -253,17 +604,200 @@ import Layout from '../../layouts/Layout.astro';
   }
 
   .icono {
-    font-size: 40px;
-    margin-bottom: 25px;
-  }
-
-  h3 {
-    font-size: 22px;
-    color: #f5f7ff;
+    font-size: 38px;
+    margin-bottom: 20px;
   }
 
   .tarjeta p {
     color: #aeb8cc;
+    line-height: 1.8;
+  }
+
+  .galeria,
+  .especificaciones {
+    text-align: center;
+    margin-bottom: 100px;
+    scroll-margin-top: 100px;
+  }
+
+  .subdescripcion {
+    max-width: 750px;
+    margin: 15px auto;
+  }
+
+  .instruccion {
+    color: #a99cff;
+    font-size: 14px;
+    margin: 20px 0 35px;
+  }
+
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .captura {
+    display: block;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    font: inherit;
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  .captura:hover {
+    transform: translateY(-5px);
+    border-color: #7965f5;
+    box-shadow: 0 10px 35px #00000040;
+  }
+
+  .captura:focus-visible,
+  .cerrar:focus-visible {
+    outline: 3px solid #a99cff;
+    outline-offset: 4px;
+  }
+
+  .imagen-contenedor {
+    position: relative;
+    overflow: hidden;
+    background: #090d16;
+  }
+
+  .imagen-contenedor img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+  }
+
+  .captura:hover img {
+    transform: scale(1.025);
+  }
+
+  .ampliar {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #090d16dd;
+    border: 1px solid #7965f5;
+    border-radius: 8px;
+    color: white;
+    font-size: 23px;
+  }
+
+  .captura-info {
+    padding: 22px;
+  }
+
+  .captura-info h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+  }
+
+  .captura-info p {
+    color: #aeb8cc;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  #visor {
+    position: fixed;
+    max-width: min(95vw, 1500px);
+    max-height: 95vh;
+    margin: auto;
+    padding: 15px;
+    background: #101624;
+    border: 1px solid #7965f5;
+    border-radius: 16px;
+    color: white;
+    overflow: auto;
+  }
+
+  #visor::backdrop {
+    background: #000000dd;
+    backdrop-filter: blur(8px);
+  }
+
+  #visor-imagen {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    margin: auto;
+    border-radius: 8px;
+  }
+
+  #visor-titulo {
+    text-align: center;
+    margin: 18px 0 5px;
+    color: #d5ceff;
+  }
+
+  .cerrar {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #7965f5;
+    background: #090d16ed;
+    border-radius: 50%;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .especificaciones-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 35px;
+  }
+
+  .dato {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 24px;
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 12px;
+    text-align: left;
+  }
+
+  .dato span {
+    color: #aeb8cc;
+    font-size: 14px;
+  }
+
+  .dato strong {
+    color: #c4baff;
+    font-size: 16px;
+  }
+
+  .aviso {
+    margin-top: 25px;
+    padding: 22px;
+    background: #17172a;
+    border: 1px solid #393450;
+    border-radius: 12px;
+    color: #aeb8cc;
+    font-size: 14px;
     line-height: 1.8;
   }
 
@@ -285,14 +819,14 @@ import Layout from '../../layouts/Layout.astro';
     text-decoration: none;
   }
 
-  .enlace:hover {
-    color: white;
-  }
-
   .desarrollo {
     padding: 65px 35px;
-    background: #101624;
-    border: 1px solid #293247;
+    background: radial-gradient(
+      ellipse at top,
+      #24203e,
+      #101624 80%
+    );
+    border: 1px solid #393450;
     border-radius: 18px;
     text-align: center;
   }
@@ -304,20 +838,14 @@ import Layout from '../../layouts/Layout.astro';
     line-height: 1.8;
   }
 
-  .boton {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 16px 28px;
-    background: #7965f5;
-    color: white;
-    border-radius: 9px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: background 0.3s ease;
-  }
-
-  .boton:hover {
-    background: #9788ff;
+  .estado-descarga {
+    width: fit-content;
+    max-width: 100%;
+    margin: 30px auto;
+    padding: 15px 20px;
+    background: #19172c;
+    border: 1px solid #514875;
+    border-radius: 10px;
   }
 
   @media (max-width: 900px) {
@@ -328,27 +856,72 @@ import Layout from '../../layouts/Layout.astro';
 
   @media (max-width: 600px) {
     .intro {
-      padding: 70px 20px;
+      padding: 65px 16px 40px;
     }
 
     .contenido {
-      padding: 35px 20px 75px;
+      padding: 35px 18px 75px;
     }
 
-    .tarjetas {
+    .tarjetas,
+    .galeria-grid,
+    .especificaciones-grid {
       grid-template-columns: 1fr;
+    }
+
+    .portada {
+      margin-top: 35px;
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .portada img {
+      border-radius: 8px;
+    }
+
+    .acciones {
+      gap: 8px;
+    }
+
+    .acciones .boton {
+      width: 100%;
+      margin-top: 10px;
     }
 
     .tarjeta {
       padding: 28px;
     }
 
-    .comparacion {
+    .comparacion,
+    .desarrollo {
       padding: 35px 22px;
     }
 
-    .desarrollo {
-      padding: 40px 22px;
+    .galeria,
+    .especificaciones,
+    .caracteristicas {
+      margin-bottom: 65px;
+    }
+
+    .dato {
+      padding: 20px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boton,
+    .tarjeta,
+    .captura,
+    .imagen-contenedor img {
+      transition: none;
+    }
+
+    .boton:hover,
+    .tarjeta:hover,
+    .captura:hover,
+    .captura:hover img {
+      transform: none;
+    }
+  }
+
 </style>

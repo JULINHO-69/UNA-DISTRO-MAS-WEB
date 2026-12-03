@@ -1,3 +1,4 @@
+
 ---
 import Layout from '../layouts/Layout.astro';
 ---
@@ -29,6 +30,136 @@ import Layout from '../layouts/Layout.astro';
     <a href="#ediciones" class="boton">
       Explorar ediciones →
     </a>
+
+  </section>
+
+  <!-- NOVEDADES DEL PROYECTO -->
+
+  <section class="novedades">
+
+    <div class="novedad-contenedor">
+
+      <div class="novedad-info">
+
+        <div class="estado">
+          <span class="punto"></span>
+          NUEVO AVANCE DEL PROYECTO
+        </div>
+
+        <h2>
+          Descubre el nuevo
+          <span>SUSEJ WM.</span>
+        </h2>
+
+        <p class="lema">
+          Your desktop, your style.
+        </p>
+
+        <p class="novedad-descripcion">
+          Te presentamos las primeras capturas reales
+          de nuestra edición minimalista. Un entorno
+          basado en Arch Linux, con Hyprland y Wayland,
+          diseñado para ofrecer una experiencia moderna,
+          flexible y personalizable.
+        </p>
+
+        <div class="tecnologias">
+
+          <span>Arch Linux</span>
+          <span>Hyprland</span>
+          <span>Wayland</span>
+
+        </div>
+
+        <div class="acciones">
+
+          <a
+            href="/publicaciones/SUSEJ-WM"
+            class="boton"
+          >
+            Descubrir SUSEJ WM →
+          </a>
+
+          <a
+            href="/publicaciones/SUSEJ-WM#galeria"
+            class="boton-secundario"
+          >
+            Ver capturas
+          </a>
+
+        </div>
+
+        <p class="nota">
+          Vista preliminar del proyecto.
+          Imagen ISO pendiente de publicación.
+        </p>
+
+      </div>
+
+      <div class="novedad-visual">
+
+        <a
+          href="/publicaciones/SUSEJ-WM#galeria"
+          class="marco-imagen"
+          aria-label="Explorar la galería de SUSEJ WM"
+        >
+
+          <img
+            src="/imagenes/susej-wm/01-escritorio-fondo-original.png"
+            alt="Captura real del escritorio SUSEJ WM con Hyprland"
+            loading="lazy"
+            decoding="async"
+          />
+
+          <span class="imagen-etiqueta">
+            Captura real · SUSEJ WM
+          </span>
+
+        </a>
+
+        <div class="miniaturas">
+
+          <a
+            href="/publicaciones/SUSEJ-WM#galeria"
+            aria-label="Ver centro de bienvenida"
+          >
+            <img
+              src="/imagenes/susej-wm/02-centro-bienvenida-aplicaciones.png"
+              alt="Centro de bienvenida de SUSEJ"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+
+          <a
+            href="/publicaciones/SUSEJ-WM#galeria"
+            aria-label="Ver escritorio personalizado"
+          >
+            <img
+              src="/imagenes/susej-wm/06-escritorio-personalizado.png"
+              alt="Escritorio personalizado de SUSEJ"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+
+          <a
+            href="/publicaciones/SUSEJ-WM#galeria"
+            aria-label="Ver terminal SUSEJ"
+          >
+            <img
+              src="/imagenes/susej-wm/10-terminal-inicio-sistema.png"
+              alt="Terminal y características de SUSEJ"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
 
   </section>
 
@@ -70,7 +201,7 @@ import Layout from '../layouts/Layout.astro';
 
       <!-- SUSEJ WM-MINIMALISTA -->
 
-      <article class="tarjeta">
+      <article class="tarjeta tarjeta-wm">
 
         <div class="simbolo">⌘</div>
 
@@ -82,6 +213,11 @@ import Layout from '../layouts/Layout.astro';
         </p>
 
         <span>Edición minimalista</span>
+
+        <div class="avance">
+          <span class="punto"></span>
+          Vista preliminar disponible
+        </div>
 
         <a
           href="/publicaciones/SUSEJ-WM"
@@ -115,11 +251,14 @@ import Layout from '../layouts/Layout.astro';
 
   /* CONFIGURACIÓN GENERAL */
 
+  * {
+    box-sizing: border-box;
+  }
+
   section {
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    box-sizing: border-box;
   }
 
   /* PRESENTACIÓN PRINCIPAL */
@@ -186,6 +325,198 @@ import Layout from '../layouts/Layout.astro';
     background: #9788ff;
   }
 
+  /* NOVEDADES */
+
+  .novedades {
+    padding: 85px 24px;
+    background: radial-gradient(
+      ellipse at center,
+      #201b3a,
+      #101624 75%
+    );
+    border-top: 1px solid #293247;
+    border-bottom: 1px solid #293247;
+  }
+
+  .novedad-contenedor {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1.1fr);
+    align-items: center;
+    gap: 50px;
+    max-width: 1250px;
+    margin: auto;
+  }
+
+  .novedad-info {
+    min-width: 0;
+  }
+
+  .estado {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #c4baff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.6;
+  }
+
+  .punto {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #a99cff;
+    box-shadow: 0 0 12px #7965f5;
+  }
+
+  .novedad-info h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.15;
+    margin: 24px 0;
+  }
+
+  .novedad-info h2 span {
+    display: block;
+    color: #a99cff;
+  }
+
+  .lema {
+    color: #d5ceff;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .novedad-descripcion {
+    color: #aeb8cc;
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 25px 0;
+  }
+
+  .tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+  }
+
+  .tecnologias span {
+    padding: 9px 14px;
+    border: 1px solid #514875;
+    border-radius: 7px;
+    background: #211d35;
+    color: #c4baff;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .boton-secundario {
+    display: inline-block;
+    padding: 15px 22px;
+    border: 1px solid #514875;
+    border-radius: 9px;
+    color: #d5ceff;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.3s ease;
+  }
+
+  .boton-secundario:hover {
+    background: #30274b;
+  }
+
+  .nota {
+    color: #9ca6bc;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 25px;
+  }
+
+  /* CAPTURAS DESTACADAS */
+
+  .novedad-visual {
+    min-width: 0;
+  }
+
+  .marco-imagen {
+    display: block;
+    position: relative;
+    padding: 7px;
+    background: #141324;
+    border: 1px solid #514875;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px #00000070;
+    overflow: hidden;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .marco-imagen:hover {
+    transform: translateY(-4px);
+    border-color: #a99cff;
+  }
+
+  .marco-imagen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 11px;
+  }
+
+  .imagen-etiqueta {
+    display: block;
+    padding: 12px 8px 5px;
+    color: #c4baff;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .miniaturas {
+    display: grid;
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .miniaturas a {
+    display: block;
+    min-width: 0;
+    border: 1px solid #393450;
+    border-radius: 10px;
+    background: #090d16;
+    overflow: hidden;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .miniaturas a:hover {
+    transform: translateY(-4px);
+    border-color: #a99cff;
+  }
+
+  .miniaturas img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+
   /* SECCIÓN EDICIONES */
 
   .ediciones {
@@ -194,6 +525,7 @@ import Layout from '../layouts/Layout.astro';
     margin: auto;
     padding: 85px 24px;
     text-align: center;
+    scroll-margin-top: 90px;
   }
 
   h2 {
@@ -212,7 +544,8 @@ import Layout from '../layouts/Layout.astro';
     display: grid;
     width: 100%;
     min-width: 0;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
     gap: 25px;
     margin-top: 45px;
   }
@@ -237,6 +570,15 @@ import Layout from '../layouts/Layout.astro';
     border-color: #7965f5;
   }
 
+  .tarjeta-wm {
+    background: linear-gradient(
+      145deg,
+      #1c1a31,
+      #141b2a
+    );
+    border-color: #514875;
+  }
+
   .simbolo {
     color: #a99cff;
     font-size: 45px;
@@ -252,10 +594,19 @@ import Layout from '../layouts/Layout.astro';
     line-height: 1.7;
   }
 
-  .tarjeta span {
+  .tarjeta > span {
     display: block;
     color: #a99cff;
     font-size: 13px;
+  }
+
+  .avance {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #c4baff;
+    font-size: 12px;
+    margin-top: 18px;
   }
 
   /* BOTONES CONOCER EDICIÓN */
@@ -284,7 +635,10 @@ import Layout from '../layouts/Layout.astro';
   }
 
   .enlace-edicion:focus-visible,
-  .boton:focus-visible {
+  .boton:focus-visible,
+  .boton-secundario:focus-visible,
+  .marco-imagen:focus-visible,
+  .miniaturas a:focus-visible {
     outline: 2px solid #a99cff;
     outline-offset: 4px;
   }
@@ -317,6 +671,22 @@ import Layout from '../layouts/Layout.astro';
       padding: 30px;
     }
 
+    .novedad-contenedor {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      max-width: 700px;
+    }
+
+    .novedad-info {
+      text-align: center;
+    }
+
+    .estado,
+    .tecnologias,
+    .acciones {
+      justify-content: center;
+    }
+
   }
 
   /* ADAPTACIÓN PARA CELULARES */
@@ -346,9 +716,52 @@ import Layout from '../layouts/Layout.astro';
       margin-bottom: 28px;
     }
 
-    .boton {
+    .boton,
+    .boton-secundario {
       padding: 14px 22px;
       font-size: 14px;
+    }
+
+    .novedades {
+      padding: 55px 20px;
+    }
+
+    .novedad-contenedor {
+      gap: 30px;
+    }
+
+    .novedad-info h2 {
+      font-size: 34px;
+    }
+
+    .novedad-descripcion {
+      font-size: 15px;
+    }
+
+    .acciones {
+      flex-direction: column;
+    }
+
+    .acciones a {
+      width: 100%;
+    }
+
+    .marco-imagen {
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .marco-imagen img {
+      border-radius: 7px;
+    }
+
+    .miniaturas {
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .miniaturas a {
+      border-radius: 7px;
     }
 
     .ediciones {
@@ -395,7 +808,8 @@ import Layout from '../layouts/Layout.astro';
       font-size: 15px;
     }
 
-    .ediciones {
+    .ediciones,
+    .novedades {
       padding: 45px 15px;
     }
 
@@ -405,6 +819,32 @@ import Layout from '../layouts/Layout.astro';
 
     h2 {
       font-size: 25px;
+    }
+
+    .novedad-info h2 {
+      font-size: 28px;
+    }
+
+  }
+
+  /* ACCESIBILIDAD */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .boton,
+    .boton-secundario,
+    .tarjeta,
+    .enlace-edicion,
+    .marco-imagen,
+    .miniaturas a {
+      transition: none;
+    }
+
+    .tarjeta:hover,
+    .enlace-edicion:hover,
+    .marco-imagen:hover,
+    .miniaturas a:hover {
+      transform: none;
     }
 
   }

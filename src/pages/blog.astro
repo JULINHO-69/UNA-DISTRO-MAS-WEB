@@ -4,14 +4,28 @@ import Layout from '../layouts/Layout.astro';
 
 const noticias = [
   {
+    categoria: "EDICIONES",
+    titulo: "SUSEJ WM: primeras imágenes del escritorio",
+    descripcion:
+      "Descubre nuestro entorno minimalista basado en Arch Linux, Hyprland y Wayland. Explora sus aplicaciones, apariencia y posibilidades de personalización.",
+    icono: "⌨️",
+    imagen: "/imagenes/susej-wm/01-escritorio-fondo-original.png",
+    fecha: "3 de diciembre de 2026",
+    estado: "Vista preliminar disponible",
+    enlace: "/publicaciones/SUSEJ-WM",
+    destacado: true
+  },
+  {
     categoria: "DESARROLLO",
     titulo: "Bienvenidos al proyecto SUSEJ Linux",
     descripcion:
       "Conoce nuestro proyecto de distribución Linux y las dos experiencias que estamos preparando.",
     icono: "🚀",
+    imagen: null,
     fecha: "Fecha por confirmar",
     estado: "En desarrollo",
-    enlace: "/publicaciones/bienvenidos"
+    enlace: "/publicaciones/bienvenidos",
+    destacado: false
   },
   {
     categoria: "EDICIONES",
@@ -19,30 +33,35 @@ const noticias = [
     descripcion:
       "Descubre nuestra propuesta de una experiencia de escritorio cómoda, intuitiva y visual.",
     icono: "🖥️",
+    imagen: null,
     fecha: "Fecha por confirmar",
     estado: "En desarrollo",
-    enlace: "/publicaciones/SUSEJ-DE"
-  },
-  {
-    categoria: "EDICIONES",
-    titulo: "SUSEJ WM: experiencia minimalista",
-    descripcion:
-      "Una edición enfocada en ligereza, productividad y personalización.",
-    icono: "⌨️",
-    fecha: "Fecha por confirmar",
-    estado: "En desarrollo",
-    enlace: "/publicaciones/SUSEJ-WM"
+    enlace: "/publicaciones/SUSEJ-DE",
+    destacado: false
   }
 ];
+
+const destacada = noticias.find(
+  (noticia) => noticia.destacado
+);
+
+const publicaciones = noticias.filter(
+  (noticia) => !noticia.destacado
+);
 ---
 
 <Layout
   titulo="Blog | SUSEJ Linux"
   descripcion="Noticias, novedades y avances del proyecto SUSEJ Linux."
 >
+
   <!-- PRESENTACIÓN DEL BLOG -->
+
   <section class="intro">
-    <p class="etiqueta">NOTICIAS Y NOVEDADES</p>
+
+    <p class="etiqueta">
+      NOTICIAS Y NOVEDADES
+    </p>
 
     <h1>Blog de <span>SUSEJ.</span></h1>
 
@@ -50,11 +69,15 @@ const noticias = [
       Descubre las novedades y conoce cómo evoluciona
       nuestro proyecto de distribución Linux.
     </p>
+
   </section>
 
   <!-- PUBLICACIONES -->
+
   <section class="contenido">
+
     <div class="encabezado">
+
       <p class="etiqueta">ACTUALIDAD SUSEJ</p>
 
       <h2>Últimas publicaciones</h2>
@@ -62,57 +85,257 @@ const noticias = [
       <p>
         Explora las novedades y los avances de SUSEJ Linux.
       </p>
+
     </div>
 
-    <div class="noticias">
-      {noticias.map((noticia) => (
-        <article class="tarjeta">
+    <!-- PUBLICACIÓN DESTACADA -->
 
-          <div class="imagen">
-            <span aria-hidden="true">{noticia.icono}</span>
+    {destacada && (
+
+      <article class="noticia-destacada">
+
+        <a
+          href={destacada.enlace}
+          class="destacada-imagen"
+          aria-label={destacada.titulo}
+        >
+
+          {destacada.imagen && (
+            <img
+              src={destacada.imagen}
+              alt="Escritorio de SUSEJ WM-Minimalista"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+
+          <span class="distintivo">
+            PUBLICACIÓN DESTACADA
+          </span>
+
+        </a>
+
+        <div class="destacada-info">
+
+          <div class="metadatos">
+
+            <span class="categoria">
+              {destacada.categoria}
+            </span>
+
+            <time
+              class="fecha"
+              datetime="2026-12-03"
+            >
+              {destacada.fecha}
+            </time>
+
           </div>
 
-          <div class="informacion">
+          <h2>{destacada.titulo}</h2>
 
-            <div class="metadatos">
-              <span class="categoria">
-                {noticia.categoria}
-              </span>
+          <p class="lema">
+            Your desktop, your style.
+          </p>
 
-              <span class="fecha">
-                {noticia.fecha}
-              </span>
+          <p class="descripcion">
+            {destacada.descripcion}
+          </p>
+
+          <div class="tecnologias">
+
+            <span>Arch Linux</span>
+            <span>Hyprland</span>
+            <span>Wayland</span>
+
+          </div>
+
+          <div class="estado">
+
+            <span class="punto"></span>
+
+            {destacada.estado}
+
+          </div>
+
+          <div class="acciones">
+
+            <a
+              href={destacada.enlace}
+              class="leer"
+            >
+              Leer publicación →
+            </a>
+
+            <a
+              href={`${destacada.enlace}#galeria`}
+              class="leer secundario"
+            >
+              Ver galería
+            </a>
+
+          </div>
+
+          <p class="nota">
+            Imagen ISO pendiente de publicación.
+          </p>
+
+        </div>
+
+      </article>
+
+    )}
+
+    <!-- CAPTURAS DEL PROYECTO -->
+
+    <div class="avance-visual">
+
+      <div class="avance-encabezado">
+
+        <div>
+          <p class="etiqueta">SUSEJ EN IMÁGENES</p>
+
+          <h2>Un vistazo a nuestro escritorio</h2>
+        </div>
+
+        <a
+          href="/publicaciones/SUSEJ-WM#galeria"
+          class="enlace"
+        >
+          Explorar galería →
+        </a>
+
+      </div>
+
+      <div class="capturas">
+
+        <a
+          href="/publicaciones/SUSEJ-WM#galeria"
+          class="captura"
+        >
+          <img
+            src="/imagenes/susej-wm/02-centro-bienvenida-aplicaciones.png"
+            alt="Centro de bienvenida de SUSEJ"
+            loading="lazy"
+            decoding="async"
+          />
+
+          <span>Centro de bienvenida</span>
+        </a>
+
+        <a
+          href="/publicaciones/SUSEJ-WM#galeria"
+          class="captura"
+        >
+          <img
+            src="/imagenes/susej-wm/04-panel-controles-rapidos.png"
+            alt="Panel de controles rápidos"
+            loading="lazy"
+            decoding="async"
+          />
+
+          <span>Controles rápidos</span>
+        </a>
+
+        <a
+          href="/publicaciones/SUSEJ-WM#galeria"
+          class="captura"
+        >
+          <img
+            src="/imagenes/susej-wm/06-escritorio-personalizado.png"
+            alt="Escritorio personalizado de SUSEJ WM"
+            loading="lazy"
+            decoding="async"
+          />
+
+          <span>Personalización</span>
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- OTRAS PUBLICACIONES -->
+
+    <div class="otras-publicaciones">
+
+      <p class="etiqueta">CONOCE NUESTRO PROYECTO</p>
+
+      <h2>Más publicaciones</h2>
+
+      <div class="noticias">
+
+        {publicaciones.map((noticia) => (
+
+          <article class="tarjeta">
+
+            <div class="imagen">
+
+              {noticia.imagen ? (
+                <img
+                  src={noticia.imagen}
+                  alt={noticia.titulo}
+                  loading="lazy"
+                />
+              ) : (
+                <span aria-hidden="true">
+                  {noticia.icono}
+                </span>
+              )}
+
             </div>
 
-            <h3>{noticia.titulo}</h3>
+            <div class="informacion">
 
-            <p class="descripcion">
-              {noticia.descripcion}
-            </p>
+              <div class="metadatos">
 
-            <div class="estado">
-              <span class="punto"></span>
-              {noticia.estado}
-            </div>
+                <span class="categoria">
+                  {noticia.categoria}
+                </span>
 
-            {noticia.enlace ? (
-              <a href={noticia.enlace} class="leer">
+                <span class="fecha">
+                  {noticia.fecha}
+                </span>
+
+              </div>
+
+              <h3>{noticia.titulo}</h3>
+
+              <p class="descripcion">
+                {noticia.descripcion}
+              </p>
+
+              <div class="estado">
+
+                <span class="punto"></span>
+
+                {noticia.estado}
+
+              </div>
+
+              <a
+                href={noticia.enlace}
+                class="leer"
+              >
                 Leer publicación →
               </a>
-            ) : (
-              <span class="proximamente">
-                Publicación próximamente
-              </span>
-            )}
 
-          </div>
-        </article>
-      ))}
+            </div>
+
+          </article>
+
+        ))}
+
+      </div>
+
     </div>
+
   </section>
 
   <!-- INFORMACIÓN DEL PROYECTO -->
+
   <section class="proyecto">
+
     <div class="proyecto-contenido">
 
       <p class="etiqueta">NUESTRO PROYECTO</p>
@@ -125,8 +348,10 @@ const noticias = [
       </p>
 
       <p>
-        Aquí compartiremos los avances del desarrollo,
-        las pruebas, las novedades y las futuras versiones.
+        Ya puedes explorar las primeras imágenes reales
+        de nuestro entorno minimalista. Continuaremos
+        compartiendo novedades, avances y futuras
+        versiones de ambas ediciones.
       </p>
 
       <a href="/descargas" class="boton">
@@ -134,10 +359,13 @@ const noticias = [
       </a>
 
     </div>
+
   </section>
+
 </Layout>
 
 <style>
+
   /* CONFIGURACIÓN GENERAL */
 
   * {
@@ -161,6 +389,7 @@ const noticias = [
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 3px;
+    line-height: 1.6;
   }
 
   h1 {
@@ -171,6 +400,11 @@ const noticias = [
 
   h1 span {
     color: #a99cff;
+  }
+
+  h2 {
+    color: #f5f7ff;
+    line-height: 1.3;
   }
 
   .intro-descripcion {
@@ -184,7 +418,7 @@ const noticias = [
   /* CONTENIDO PRINCIPAL */
 
   .contenido {
-    max-width: 1150px;
+    max-width: 1250px;
     margin: auto;
     padding: 70px 24px 100px;
   }
@@ -196,20 +430,205 @@ const noticias = [
 
   .encabezado > p:last-child {
     color: #aeb8cc;
+    line-height: 1.8;
   }
 
-  /* CUADRÍCULA DE NOTICIAS */
+  /* PUBLICACIÓN DESTACADA */
+
+  .noticia-destacada {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      minmax(0, 0.9fr);
+    align-items: center;
+    margin-top: 40px;
+    background: linear-gradient(
+      135deg,
+      #211d37,
+      #141b2a
+    );
+    border: 1px solid #514875;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px #00000035;
+  }
+
+  .destacada-imagen {
+    display: block;
+    position: relative;
+    min-width: 0;
+    padding: 12px;
+    text-decoration: none;
+  }
+
+  .destacada-imagen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .distintivo {
+    position: absolute;
+    top: 26px;
+    left: 26px;
+    max-width: calc(100% - 52px);
+    padding: 10px 14px;
+    background: #101624e8;
+    border: 1px solid #7965f5;
+    border-radius: 7px;
+    color: #e4dfff;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  .destacada-info {
+    min-width: 0;
+    padding: 35px;
+  }
+
+  .destacada-info h2 {
+    font-size: clamp(25px, 3vw, 36px);
+    margin: 20px 0;
+  }
+
+  .lema {
+    color: #d5ceff;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+  }
+
+  .tecnologias span {
+    padding: 8px 12px;
+    background: #211d35;
+    border: 1px solid #514875;
+    border-radius: 7px;
+    color: #c4baff;
+    font-size: 12px;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .acciones .leer {
+    margin-top: 0;
+  }
+
+  .nota {
+    color: #9ca6bc;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 20px;
+  }
+
+  /* CAPTURAS DESTACADAS */
+
+  .avance-visual {
+    margin-top: 80px;
+  }
+
+  .avance-encabezado {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+  }
+
+  .avance-encabezado h2 {
+    font-size: clamp(25px, 4vw, 32px);
+    margin: 12px 0 0;
+  }
+
+  .enlace {
+    color: #a99cff;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .enlace:hover {
+    color: white;
+  }
+
+  .capturas {
+    display: grid;
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .captura {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    background: #141b2a;
+    border: 1px solid #293247;
+    border-radius: 12px;
+    color: #d5ceff;
+    text-decoration: none;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .captura:hover {
+    transform: translateY(-4px);
+    border-color: #7965f5;
+  }
+
+  .captura img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #090d16;
+  }
+
+  .captura span {
+    display: block;
+    padding: 17px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  /* OTRAS PUBLICACIONES */
+
+  .otras-publicaciones {
+    margin-top: 80px;
+  }
+
+  .otras-publicaciones h2 {
+    font-size: 32px;
+    margin: 15px 0;
+  }
 
   .noticias {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
     gap: 25px;
-    margin-top: 40px;
+    margin-top: 30px;
   }
 
   /* TARJETAS */
 
   .tarjeta {
+    min-width: 0;
     overflow: hidden;
     background: #141b2a;
     border: 1px solid #293247;
@@ -240,6 +659,13 @@ const noticias = [
     font-size: 55px;
   }
 
+  .imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
   .informacion {
     padding: 25px;
   }
@@ -262,7 +688,7 @@ const noticias = [
   }
 
   .fecha {
-    color: #8792a8;
+    color: #9ca6bc;
     font-size: 12px;
   }
 
@@ -277,17 +703,17 @@ const noticias = [
 
   .descripcion {
     color: #aeb8cc;
-    line-height: 1.7;
+    line-height: 1.8;
   }
 
-  /* ESTADO DE DESARROLLO */
+  /* ESTADO DEL PROYECTO */
 
   .estado {
     display: flex;
     align-items: center;
     gap: 8px;
     margin-top: 25px;
-    color: #a99cff;
+    color: #c4baff;
     font-size: 13px;
   }
 
@@ -297,19 +723,22 @@ const noticias = [
     flex-shrink: 0;
     border-radius: 50%;
     background: #a99cff;
+    box-shadow: 0 0 10px #7965f5;
   }
 
-  /* BOTÓN LEER PUBLICACIÓN */
+  /* BOTONES */
 
   .leer {
     display: inline-block;
     margin-top: 25px;
     padding: 12px 18px;
     background: #7965f5;
+    border: 1px solid #7965f5;
     color: white;
     border-radius: 8px;
     font-size: 14px;
     font-weight: bold;
+    text-align: center;
     text-decoration: none;
     transition: background 0.3s ease;
   }
@@ -318,17 +747,19 @@ const noticias = [
     background: #9788ff;
   }
 
-  .leer:focus-visible,
-  .boton:focus-visible {
-    outline: 2px solid #a99cff;
-    outline-offset: 4px;
+  .leer.secundario {
+    background: transparent;
+    color: #d5ceff;
+    border-color: #514875;
   }
 
-  .proximamente {
-    display: block;
-    margin-top: 25px;
-    color: #8792a8;
-    font-size: 13px;
+  .leer.secundario:hover {
+    background: #30274b;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #a99cff;
+    outline-offset: 4px;
   }
 
   /* INFORMACIÓN DEL PROYECTO */
@@ -355,8 +786,6 @@ const noticias = [
     line-height: 1.8;
   }
 
-  /* BOTÓN EXPLORAR EDICIONES */
-
   .boton {
     display: inline-block;
     margin-top: 25px;
@@ -375,21 +804,36 @@ const noticias = [
 
   /* TABLETAS */
 
-  @media (max-width: 900px) {
-    .noticias {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 950px) {
+
+    .noticia-destacada {
+      grid-template-columns: minmax(0, 1fr);
     }
+
+    .destacada-info {
+      padding: 30px;
+    }
+
+    .capturas {
+      gap: 15px;
+    }
+
   }
 
   /* CELULARES */
 
   @media (max-width: 600px) {
-    .noticias {
-      grid-template-columns: 1fr;
-    }
 
     .intro {
       padding: 70px 20px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 9vw, 55px);
+    }
+
+    .intro-descripcion {
+      font-size: 16px;
     }
 
     .contenido {
@@ -400,16 +844,77 @@ const noticias = [
       font-size: 29px;
     }
 
-    .informacion {
+    .noticia-destacada {
+      border-radius: 14px;
+    }
+
+    .destacada-imagen {
+      padding: 7px;
+    }
+
+    .destacada-imagen img {
+      border-radius: 8px;
+    }
+
+    .distintivo {
+      top: 16px;
+      left: 16px;
+      padding: 8px 10px;
+      font-size: 9px;
+    }
+
+    .destacada-info {
       padding: 22px;
     }
 
-    h1 {
-      font-size: clamp(38px, 9vw, 55px);
+    .acciones {
+      flex-direction: column;
+    }
+
+    .acciones a {
+      width: 100%;
+    }
+
+    .noticias,
+    .capturas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .avance-visual,
+    .otras-publicaciones {
+      margin-top: 55px;
+    }
+
+    .otras-publicaciones h2 {
+      font-size: 27px;
+    }
+
+    .informacion {
+      padding: 22px;
     }
 
     .proyecto {
       padding: 65px 20px;
     }
+
   }
+
+  /* ACCESIBILIDAD */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .captura,
+    .tarjeta,
+    .leer,
+    .boton {
+      transition: none;
+    }
+
+    .captura:hover,
+    .tarjeta:hover {
+      transform: none;
+    }
+
+  }
+
 </style>
