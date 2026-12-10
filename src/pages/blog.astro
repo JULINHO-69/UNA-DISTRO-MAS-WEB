@@ -1,4 +1,3 @@
-
 ---
 import Layout from '../layouts/Layout.astro';
 
@@ -7,11 +6,11 @@ const noticias = [
     categoria: "EDICIONES",
     titulo: "SUSEJ WM: primeras imágenes del escritorio",
     descripcion:
-      "Descubre nuestro entorno minimalista basado en Arch Linux, Hyprland y Wayland. Explora sus aplicaciones, apariencia y posibilidades de personalización.",
+      "Descubre nuestro entorno minimalista basado en Arch Linux, Hyprland y Wayland. Explora sus aplicaciones, apariencia y posibilidades de personalización. Ya puedes descargar su imagen ISO de prueba.",
     icono: "⌨️",
     imagen: "/imagenes/susej-wm/01-escritorio-fondo-original.png",
     fecha: "3 de diciembre de 2026",
-    estado: "Vista preliminar disponible",
+    estado: "ISO de prueba disponible",
     enlace: "/publicaciones/SUSEJ-WM",
     destacado: true
   },
@@ -19,7 +18,7 @@ const noticias = [
     categoria: "DESARROLLO",
     titulo: "Bienvenidos al proyecto SUSEJ Linux",
     descripcion:
-      "Conoce nuestro proyecto de distribución Linux y las dos experiencias que estamos preparando.",
+      "Conoce nuestro proyecto de distribución Linux y sus dos ediciones, ahora con enlaces a las imágenes ISO de prueba.",
     icono: "🚀",
     imagen: null,
     fecha: "Fecha por confirmar",
@@ -31,11 +30,11 @@ const noticias = [
     categoria: "EDICIONES",
     titulo: "SUSEJ DE: escritorio completo",
     descripcion:
-      "Descubre nuestra propuesta de una experiencia de escritorio cómoda, intuitiva y visual.",
+      "Descubre nuestra propuesta de una experiencia de escritorio cómoda, intuitiva y visual. Su imagen ISO de prueba ya cuenta con enlace de descarga.",
     icono: "🖥️",
     imagen: null,
     fecha: "Fecha por confirmar",
-    estado: "En desarrollo",
+    estado: "ISO de prueba disponible",
     enlace: "/publicaciones/SUSEJ-DE",
     destacado: false
   }
@@ -70,6 +69,18 @@ const publicaciones = noticias.filter(
       nuestro proyecto de distribución Linux.
     </p>
 
+  </section>
+
+  <!-- NOVEDAD DE DESCARGAS -->
+  <section class="proyecto" aria-labelledby="novedad-descargas">
+    <div class="proyecto-contenido">
+      <p class="etiqueta">NOVEDADES · 10 DE DICIEMBRE DE 2026</p>
+      <h2 id="novedad-descargas">¡Las dos ediciones de SUSEJ Linux ya tienen enlaces de descarga!</h2>
+      <p>Publicamos las imágenes ISO de prueba de SUSEJ DE y SUSEJ WM-Minimalista mediante Google Drive. Elige la edición que prefieras desde nuestra página de descargas.</p>
+      <p>Son versiones experimentales. La instalación completa en disco y la compatibilidad con equipos físicos aún no se han validado. Consulta la guía preliminar antes de probarlas.</p>
+      <a href="/descargas" class="boton">Descargar SUSEJ Linux ↓</a>
+      <a href="/instalacion" class="leer secundario">Consultar guía de prueba →</a>
+    </div>
   </section>
 
   <!-- PUBLICACIONES -->
@@ -176,8 +187,10 @@ const publicaciones = noticias.filter(
 
           </div>
 
+          <a href="/descargas" class="leer">Descargar SUSEJ WM-Minimalista ↓</a>
+
           <p class="nota">
-            Imagen ISO pendiente de publicación.
+            La imagen ISO de prueba ya tiene enlace en la página de descargas. Las capturas corresponden a avances del desarrollo.
           </p>
 
         </div>
@@ -320,6 +333,10 @@ const publicaciones = noticias.filter(
                 Leer publicación →
               </a>
 
+              {noticia.enlace === "/publicaciones/SUSEJ-DE" && (
+                <a href="/descargas" class="leer secundario">Descargar SUSEJ DE ↓</a>
+              )}
+
             </div>
 
           </article>
@@ -348,14 +365,11 @@ const publicaciones = noticias.filter(
       </p>
 
       <p>
-        Ya puedes explorar las primeras imágenes reales
-        de nuestro entorno minimalista. Continuaremos
-        compartiendo novedades, avances y futuras
-        versiones de ambas ediciones.
+        Ya puedes explorar las primeras imágenes reales de nuestro entorno minimalista y consultar los enlaces de descarga de ambas ISO de prueba. Continuaremos compartiendo novedades, avances y futuras versiones de ambas ediciones.
       </p>
 
       <a href="/descargas" class="boton">
-        Explorar ediciones →
+        Ver descargas →
       </a>
 
     </div>
