@@ -3,6 +3,9 @@ import Layout from '../layouts/Layout.astro';
 
 const descargaIso = 'https://drive.google.com/file/d/19dMEtlMjaJcRON33RAN650paz8ysTP9B/view?usp=sharing';
 
+const descargaIso2 = 'https://drive.google.com/file/d/1oPlbgWN-tx3oBPC9t07KR-z3lrD9URR1/view?usp=drivesdk';
+const sha256Iso2 = '275197f3e12df2183967b79d66bb35748cd5de0244cda5ffc72ec6d56b072e4e';
+
 const ediciones = [
   {
     nombre: "SUSEJ DE",
@@ -62,7 +65,7 @@ const ediciones = [
 
 <Layout
   titulo="Descargas | SUSEJ Linux"
-  descripcion="Descarga la ISO de prueba de SUSEJ Linux y conoce sus dos ediciones."
+  descripcion="Descarga las imágenes ISO de prueba de SUSEJ Linux y conoce sus dos ediciones."
 >
   <!-- PRESENTACIÓN -->
   <section class="intro">
@@ -79,11 +82,20 @@ const ediciones = [
 
     <div class="estado-general">
       <span class="punto"></span>
-      Enlace de descarga de la ISO de prueba
+      Dos enlaces de descarga de imágenes ISO
     </div>
     <div class="descarga-publica">
-      <a href={descargaIso} class="boton" target="_blank" rel="noopener noreferrer">Descargar ISO de SUSEJ Linux ↓</a>
-      <p>Google Drive · Versión de prueba. Edición y datos técnicos del archivo enlazado pendientes de confirmación.</p>
+      <a href={descargaIso} class="boton" target="_blank" rel="noopener noreferrer">Descargar SUSEJ Linux — ISO 1 ↓</a>
+      <p>Google Drive · Versión de prueba. Edición y datos técnicos pendientes de confirmación.</p>
+    </div>
+    <div class="descarga-publica">
+      <a href={descargaIso2} class="boton" target="_blank" rel="noopener noreferrer">Descargar SUSEJ Linux — ISO 2 ↓</a>
+      <p>Google Drive · Versión de prueba. Edición pendiente de confirmación.</p>
+      <details class="hash-reportado">
+        <summary>Consultar SHA-256 de la ISO 2</summary>
+        <code>{sha256Iso2}</code>
+        <p>SHA-256 proporcionado por el equipo; no contrastado con el archivo descargado.</p>
+      </details>
     </div>
   </section>
 
@@ -93,7 +105,7 @@ const ediciones = [
       <p class="etiqueta">NUESTRAS EDICIONES</p>
       <h2>Elige tu experiencia</h2>
       <p>
-        Conoce nuestras dos ediciones. Los datos de shell0.2 corresponden a una versión reportada anteriormente, no necesariamente al archivo enlazado arriba.
+        Conoce nuestras dos ediciones. Los datos de shell0.2 corresponden a una versión reportada anteriormente, no necesariamente a los archivos enlazados arriba.
       </p>
     </div>
 
@@ -174,7 +186,7 @@ const ediciones = [
 
       <h2>Estamos preparando SUSEJ Linux</h2>
       <p>
-        Ya puedes acceder al enlace de la ISO de prueba al inicio de esta página y explorar la vista previa de SUSEJ WM. Los datos reportados de shell0.2 son históricos. Los requisitos son estimados y no certifican compatibilidad de instalación.
+        Ya puedes acceder a los dos enlaces de las ISO de prueba al inicio de esta página y explorar la vista previa de SUSEJ WM. Los datos reportados de shell0.2 son históricos. Los requisitos son estimados y no certifican compatibilidad de instalación.
       </p>
 
       <p>
@@ -200,7 +212,7 @@ const ediciones = [
         <p class="etiqueta">INFORMACIÓN IMPORTANTE</p>
         <h2>Antes de instalar</h2>
         <p>
-          Consulta la información del proyecto antes de probar la ISO. Recomendamos utilizar una máquina virtual; la instalación en disco no está verificada.
+          Consulta la información del proyecto antes de probar las ISO. Recomendamos utilizar una máquina virtual; la instalación en disco no está verificada.
         </p>
       </div>
 
