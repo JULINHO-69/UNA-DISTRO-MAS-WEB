@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 
 const rutaImagenes = '/imagenes/susej-wm/';
+const descarga = 'https://drive.google.com/file/d/1oPlbgWN-tx3oBPC9t07KR-z3lrD9URR1/view?usp=drivesdk';
+const sha256Reportado = '275197f3e12df2183967b79d66bb35748cd5de0244cda5ffc72ec6d56b072e4e';
 
 const capturas = [
   {
@@ -65,7 +67,7 @@ const especificaciones = [
   { nombre: 'Distribución base', valor: 'Arch Linux' },
   { nombre: 'Arquitectura', valor: 'x86_64 (64 bits)' },
   { nombre: 'Compositor', valor: 'Hyprland 0.57.2' },
-  { nombre: 'Versión de prueba', valor: 'shell0.2' },
+  { nombre: 'Versión documentada anteriormente', valor: 'shell0.2' },
   { nombre: 'Interfaz propia', valor: 'susej-shell' },
   { nombre: 'Tecnología de interfaz', valor: 'Quickshell 0.3.2' },
   { nombre: 'Kernel reportado', valor: 'Linux 7.3.6' },
@@ -103,10 +105,11 @@ const especificaciones = [
 
     <div class="estado">
       <span class="punto"></span>
-      shell0.2 · Versión de prueba · En desarrollo
+      ISO de prueba · Enlace de descarga publicado
     </div>
 
     <div class="acciones">
+      <a href={descarga} class="boton" target="_blank" rel="noopener noreferrer">Descargar SUSEJ WM-Minimalista ↓</a>
       <a href="#galeria" class="boton">
         Explorar escritorio
       </a>
@@ -323,7 +326,7 @@ const especificaciones = [
       </div>
 
       <div class="aviso">
-        Datos proporcionados por el equipo para shell0.2. No constituyen una verificación independiente de la ISO. Los requisitos reales y la instalación completa siguen pendientes.
+        Datos históricos proporcionados por el equipo para shell0.2. No se ha confirmado que correspondan a la ISO publicada actualmente. Los requisitos reales y la instalación completa siguen pendientes.
       </div>
 
     </section>
@@ -385,7 +388,7 @@ const especificaciones = [
     <section id="aplicaciones" class="bloque-doc">
       <p class="etiqueta">SOFTWARE</p>
       <h2>Aplicaciones y herramientas</h2>
-      <p class="subdescripcion">Selección de los 763 paquetes reportados para la ISO de prueba; no es un inventario completo.</p>
+      <p class="subdescripcion">Selección de los 763 paquetes reportados para shell0.2; no es un inventario completo ni confirmado para la ISO publicada.</p>
       <div class="especificaciones-grid">
         {[
           ['Internet','Firefox, NetworkManager'], ['Archivos','Thunar'],
@@ -416,15 +419,15 @@ const especificaciones = [
 
     <section id="estado-tecnico" class="bloque-doc">
       <p class="etiqueta">VERSIÓN EXPERIMENTAL</p>
-      <h2>Estado de la ISO shell0.2</h2>
+      <h2>Antecedentes técnicos: ISO shell0.2</h2>
       <div class="especificaciones-grid">
         <div class="dato"><span>Fecha de creación reportada</span><strong>3 de diciembre de 2026</strong></div>
         <div class="dato"><span>Tamaño reportado</span><strong>2,11 GB</strong></div>
         <div class="dato"><span>Arranque Live</span><strong>Reportado en VirtualBox</strong></div>
         <div class="dato"><span>Pruebas en PC real</span><strong>Pendientes</strong></div>
       </div>
-      <div class="aviso aviso-importante">Problemas conocidos: falta de audio y franjas gráficas en VirtualBox. No se ha probado la instalación completa. El acceso de instalación abre archinstall, que actualmente instala Arch Linux, no el escritorio personalizado SUSEJ, y puede borrar el disco seleccionado. La descarga pública todavía no está habilitada.</div>
-      <a href="/descargas" class="enlace">Consultar disponibilidad →</a>
+      <div class="aviso aviso-importante">En shell0.2 se reportaron problemas de audio y franjas gráficas en VirtualBox. El acceso de instalación abría archinstall para instalar Arch Linux, no el escritorio personalizado SUSEJ. La ISO publicada es experimental y su instalación completa no está verificada. No ejecutes el instalador durante la prueba Live: puede borrar el disco seleccionado.</div>
+      <a href="/descargas" class="enlace">Consultar descargas actuales →</a>
     </section>
 
     <section id="codigo" class="bloque-doc">
@@ -469,26 +472,28 @@ const especificaciones = [
 
       <p class="etiqueta">NUESTRO PROGRESO</p>
 
-      <h2>El futuro de SUSEJ WM</h2>
+      <h2>Descarga SUSEJ WM-Minimalista</h2>
 
       <p>
-        La versión experimental shell0.2 cuenta con una documentación técnica inicial.
-        El equipo sigue trabajando en el audio, los gráficos y la instalación del escritorio en disco.
+        Desde el 10 de diciembre de 2026, el blog ofrece un enlace a la ISO de prueba de SUSEJ WM-Minimalista en Google Drive. Los datos técnicos de shell0.2 se conservan como antecedentes del proyecto.
       </p>
 
       <div class="estado-descarga">
         <span class="punto"></span>
-        ISO de prueba reportada · Descarga no disponible
+        ISO de prueba · Enlace de descarga publicado
       </div>
 
       <p>
-        El archivo ISO aún no ha sido recibido ni verificado por el equipo web.
-        La descarga pública y la instalación completa quedan pendientes.
+        La versión exacta del archivo publicado y su funcionamiento completo están pendientes de comprobación. Se recomienda probarlo en una máquina virtual y no instalarlo en equipos de uso diario.
       </p>
 
-      <a href="/descargas" class="boton">
-        Consultar descargas →
-      </a>
+      <a href={descarga} class="boton" target="_blank" rel="noopener noreferrer">Descargar SUSEJ WM-Minimalista ↓</a>
+      <a href="/instalacion" class="boton secundario">Consultar guía de instalación →</a>
+      <details class="aviso">
+        <summary>Consultar SHA-256 reportado</summary>
+        <p><code style="overflow-wrap: anywhere;">{sha256Reportado}</code></p>
+        <p>Valor recibido para esta descarga; todavía no se ha comparado de forma independiente con el archivo alojado.</p>
+      </details>
 
     </div>
 

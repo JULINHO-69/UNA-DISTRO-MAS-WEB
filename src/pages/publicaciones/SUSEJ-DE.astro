@@ -1,11 +1,11 @@
-
 ---
 import Layout from '../../layouts/Layout.astro';
+const descarga = "https://drive.google.com/file/d/19dMEtlMjaJcRON33RAN650paz8ysTP9B/view?usp=sharing";
 ---
 
 <Layout
   titulo="SUSEJ DE | SUSEJ Linux"
-  descripcion="Conoce SUSEJ DE, la edición de escritorio completo de SUSEJ Linux."
+  descripcion="Conoce SUSEJ DE, la edición de escritorio completo de SUSEJ Linux, y descarga su ISO de prueba."
 >
   <!-- PRESENTACIÓN -->
   <section class="intro">
@@ -21,8 +21,12 @@ import Layout from '../../layouts/Layout.astro';
 
     <div class="estado">
       <span class="punto"></span>
-      Proyecto en desarrollo
+      ISO de prueba disponible para descargar
     </div>
+    <a href={descarga} class="boton" target="_blank" rel="noopener noreferrer">
+      Descargar SUSEJ DE ↓
+    </a>
+    <p class="nota">Google Drive · Versión de prueba</p>
   </section>
 
   <!-- CONTENIDO PRINCIPAL -->
@@ -88,24 +92,26 @@ import Layout from '../../layouts/Layout.astro';
 
     <!-- ESTADO DEL DESARROLLO -->
     <div class="desarrollo">
-      <p class="etiqueta">NUESTRO PROGRESO</p>
+      <p class="etiqueta">NUESTRO PROGRESO · 10 DE DICIEMBRE DE 2026</p>
 
-      <h2>SUSEJ DE está en desarrollo</h2>
+      <h2>Descarga la ISO de prueba de SUSEJ DE</h2>
 
       <p>
-        Estamos preparando esta edición de SUSEJ Linux.
-        Próximamente compartiremos avances, capturas
-        del escritorio y novedades del proyecto.
+        Ya publicamos el enlace de descarga de esta edición de SUSEJ Linux.
+        Continuaremos compartiendo avances, capturas del escritorio y novedades del proyecto.
       </p>
 
       <p>
-        La imagen ISO estará disponible cuando finalicen
-        las pruebas correspondientes.
+        Se trata de una versión de prueba. Los requisitos definitivos, la integridad del archivo y la instalación completa en disco están pendientes de validación. Recomendamos realizar las primeras pruebas en una máquina virtual y no instalarla en un equipo de uso diario sin respaldo.
       </p>
 
-      <a href="/descargas" class="boton">
-        Consultar descargas →
+      <a href={descarga} class="boton" target="_blank" rel="noopener noreferrer">
+        Descargar SUSEJ DE ↓
       </a>
+      <div class="acciones">
+        <a href="/descargas" class="volver">Consultar ambas ediciones →</a>
+        <a href="/instalacion" class="volver">Consultar guía preliminar →</a>
+      </div>
     </div>
 
   </section>
@@ -280,6 +286,24 @@ import Layout from '../../layouts/Layout.astro';
 
   .boton:hover {
     background: #9788ff;
+  }
+
+  .nota {
+    color: #aeb8cc;
+    font-size: 13px;
+    margin-top: 15px;
+  }
+
+  .acciones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 25px;
+  }
+
+  .acciones .volver {
+    margin-bottom: 0;
   }
 
   @media (max-width: 900px) {
