@@ -14,7 +14,7 @@ const ediciones = [
       "Una experiencia Linux completa, cómoda y visualmente atractiva.",
     icono: "◈",
     imagen: null,
-    estado: "En desarrollo",
+    estado: "ISO de prueba disponible",
     arquitectura: "Por confirmar",
     version: null,
     tamano: null,
@@ -24,7 +24,7 @@ const ediciones = [
     fechaIso: null,
     paquetes: null,
     modoLive: null,
-    descarga: null,
+    descarga: descargaIso,
     enlace: "/publicaciones/SUSEJ-DE",
     caracteristicas: [
       "Entorno de escritorio completo",
@@ -39,7 +39,7 @@ const ediciones = [
       "Una experiencia ligera, enfocada en productividad y personalización.",
     icono: "⌘",
     imagen: "/imagenes/susej-wm/01-escritorio-fondo-original.png",
-    estado: "Datos históricos de ISO experimental",
+    estado: "ISO de prueba disponible",
     arquitectura: "x86_64 (64 bits)",
     version: "shell0.2 (experimental)",
     tamano: "2,11 GB (2 113 830 912 bytes)",
@@ -49,7 +49,7 @@ const ediciones = [
     fechaIso: "3 de diciembre de 2026",
     paquetes: 763,
     modoLive: "Arranque reportado en VirtualBox",
-    descarga: null,
+    descarga: descargaIso2,
     enlace: "/publicaciones/SUSEJ-WM",
     caracteristicas: [
       "Base Arch Linux",
@@ -82,17 +82,17 @@ const ediciones = [
 
     <div class="estado-general">
       <span class="punto"></span>
-      Dos enlaces de descarga de imágenes ISO
+      Dos ediciones disponibles para descargar
     </div>
     <div class="descarga-publica">
-      <a href={descargaIso} class="boton" target="_blank" rel="noopener noreferrer">Descargar SUSEJ Linux — ISO 1 ↓</a>
-      <p>Google Drive · Versión de prueba. Edición y datos técnicos pendientes de confirmación.</p>
+      <a href={descargaIso} class="boton" target="_blank" rel="noopener noreferrer">Descargar SUSEJ DE ↓</a>
+      <p>Google Drive · Edición de escritorio · Versión de prueba.</p>
     </div>
     <div class="descarga-publica">
-      <a href={descargaIso2} class="boton" target="_blank" rel="noopener noreferrer">Descargar SUSEJ Linux — ISO 2 ↓</a>
-      <p>Google Drive · Versión de prueba. Edición pendiente de confirmación.</p>
+      <a href={descargaIso2} class="boton" target="_blank" rel="noopener noreferrer">Descargar SUSEJ WM-Minimalista ↓</a>
+      <p>Google Drive · Edición minimalista · Versión de prueba.</p>
       <details class="hash-reportado">
-        <summary>Consultar SHA-256 de la ISO 2</summary>
+        <summary>Consultar SHA-256 de SUSEJ WM-Minimalista</summary>
         <code>{sha256Iso2}</code>
         <p>SHA-256 proporcionado por el equipo; no contrastado con el archivo descargado.</p>
       </details>
@@ -105,7 +105,7 @@ const ediciones = [
       <p class="etiqueta">NUESTRAS EDICIONES</p>
       <h2>Elige tu experiencia</h2>
       <p>
-        Conoce nuestras dos ediciones. Los datos de shell0.2 corresponden a una versión reportada anteriormente, no necesariamente a los archivos enlazados arriba.
+        Conoce nuestras dos ediciones. Los datos de shell0.2 corresponden a una versión reportada anteriormente, no necesariamente a las ISO disponibles para descarga.
       </p>
     </div>
 
@@ -143,6 +143,7 @@ const ediciones = [
             {edicion.estado}
           </div>
 
+          {edicion.imagen && <p class="nota-captura">Ficha histórica de shell0.2; no corresponde necesariamente a la ISO actual.</p>}
           <dl class="ficha-iso">
             <div><dt>Arquitectura</dt><dd>{edicion.arquitectura}</dd></div>
             <div><dt>Versión reportada</dt><dd>{edicion.version ?? "Por confirmar"}</dd></div>
@@ -156,7 +157,7 @@ const ediciones = [
 
           {edicion.sha256Reportado && (
             <details class="hash-reportado">
-              <summary>Consultar SHA-256 reportado</summary>
+              <summary>Consultar SHA-256 histórico de shell0.2</summary>
               <code>{edicion.sha256Reportado}</code>
               <p>Dato histórico proporcionado por el equipo para shell0.2. No utilizarlo para verificar otra versión de la ISO.</p>
             </details>
@@ -164,8 +165,8 @@ const ediciones = [
           {edicion.archivoIso && (
             <p class="aviso-prueba">Versión experimental: se reportan problemas de audio y franjas gráficas en VirtualBox. La instalación completa de SUSEJ en disco no está verificada; archinstall instala Arch Linux y puede borrar el disco seleccionado.</p>
           )}
-          {edicion.descarga && edicion.sha256 && edicion.version && edicion.tamano ? (
-            <a href={edicion.descarga} class="boton descargar">Descargar ISO ↓</a>
+          {edicion.descarga ? (
+            <a href={edicion.descarga} class="boton descargar" target="_blank" rel="noopener noreferrer">Descargar {edicion.nombre} ↓</a>
           ) : (
             <button type="button" disabled>Enlace específico de esta edición pendiente</button>
           )}
@@ -196,7 +197,7 @@ const ediciones = [
       </p>
 
       <p>
-        Actualizaremos los enlaces específicos de cada edición, la información de las versiones y las instrucciones cuando estén verificadas.
+        Los enlaces ya están identificados por edición. Actualizaremos la información técnica y las instrucciones cuando finalicen las verificaciones.
       </p>
 
       <a href="/blog" class="boton">
@@ -223,8 +224,7 @@ const ediciones = [
           <h3>Imágenes ISO</h3>
 
           <p>
-            Publicaremos las imágenes oficiales
-            de SUSEJ DE y SUSEJ WM-Minimalista.
+            Puedes descargar las ISO de prueba de SUSEJ DE y SUSEJ WM-Minimalista mediante los enlaces de esta página.
           </p>
         </article>
 
