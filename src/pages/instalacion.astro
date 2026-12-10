@@ -8,6 +8,7 @@ const ediciones = [
     descripcion:
       "Una experiencia de escritorio intuitiva, cómoda y visualmente atractiva.",
     icono: "◈",
+    descarga: "https://drive.google.com/file/d/19dMEtlMjaJcRON33RAN650paz8ysTP9B/view?usp=sharing",
     caracteristicas: [
       "Entorno de escritorio completo",
       "Experiencia visual integrada",
@@ -20,6 +21,7 @@ const ediciones = [
     descripcion:
       "Una experiencia minimalista para quienes prefieren un entorno de trabajo ligero.",
     icono: "⌘",
+    descarga: "https://drive.google.com/file/d/1oPlbgWN-tx3oBPC9t07KR-z3lrD9URR1/view?usp=drivesdk",
     caracteristicas: [
       "Interfaz minimalista",
       "Enfoque en productividad",
@@ -36,18 +38,19 @@ const requisitos = [
 ];
 
 const pasos = [
-  { numero: "01", titulo: "Crea una máquina virtual", descripcion: "En VirtualBox, selecciona Arch Linux de 64 bits. Como punto de partida, utiliza 4 GB de RAM y 2 núcleos si tu equipo lo permite; son valores estimados." },
-  { numero: "02", titulo: "Configura el entorno virtual", descripcion: "Habilita EFI, selecciona el controlador gráfico VMSVGA y configura un solo monitor. Utiliza una máquina virtual de pruebas sin discos físicos conectados." },
-  { numero: "03", titulo: "Monta la ISO de prueba", descripcion: "Cuando dispongas del archivo susej-2026.12.03-shell0.2-x86_64.iso y hayas comprobado su integridad, móntalo como unidad óptica virtual. La descarga pública aún no está disponible." },
-  { numero: "04", titulo: "Arranca en modo Live", descripcion: "Inicia la máquina virtual y selecciona la opción «SUSEJ VirtualBox (noapic)». Según el equipo, el escritorio se abre automáticamente sin solicitar usuario ni contraseña." },
-  { numero: "05", titulo: "Explora el escritorio", descripcion: "La aplicación de bienvenida aparece en el primer inicio según la documentación. Explora el entorno sin ejecutar el instalador. Los cambios de la sesión Live pueden perderse al apagar." }
+  { numero: "01", titulo: "Descarga SUSEJ WM-Minimalista", descripcion: "En la página de descargas, selecciona SUSEJ WM-Minimalista y descarga la ISO desde Google Drive. Compara su SHA-256 con el valor reportado para ese mismo archivo antes de utilizarlo." },
+  { numero: "02", titulo: "Crea una máquina virtual", descripcion: "En VirtualBox, selecciona Arch Linux de 64 bits. Como punto de partida, utiliza 4 GB de RAM y 2 núcleos si tu equipo lo permite; son valores estimados." },
+  { numero: "03", titulo: "Configura el entorno virtual", descripcion: "Habilita EFI, selecciona el controlador gráfico VMSVGA y configura un solo monitor. Utiliza una máquina virtual de pruebas sin discos físicos conectados." },
+  { numero: "04", titulo: "Monta la ISO de prueba", descripcion: "En la configuración de almacenamiento de VirtualBox, selecciona la unidad óptica virtual y monta la ISO de SUSEJ WM-Minimalista que descargaste. Comprueba antes su integridad." },
+  { numero: "05", titulo: "Arranca en modo Live", descripcion: "Inicia la máquina virtual. Si el menú ofrece la opción «SUSEJ VirtualBox (noapic)», selecciónala. En shell0.2 el equipo reportó acceso automático al escritorio; este comportamiento no se ha confirmado para la ISO publicada." },
+  { numero: "06", titulo: "Explora el escritorio", descripcion: "La documentación de shell0.2 reporta una aplicación de bienvenida al iniciar. Explora el entorno sin ejecutar el instalador. Los cambios de la sesión Live pueden perderse al apagar." }
 ];
 
 const preguntas = [
   {
     pregunta: "¿SUSEJ Linux ya está disponible?",
     respuesta:
-      "No hay descargas públicas disponibles. El equipo reporta una ISO experimental de SUSEJ WM (shell0.2); SUSEJ DE continúa en desarrollo."
+      "Sí. Los enlaces de las dos imágenes ISO de prueba, SUSEJ DE y SUSEJ WM-Minimalista, están publicados en la sección Descargas. Son versiones de desarrollo; su instalación completa aún no está validada."
   },
   {
     pregunta: "¿Qué diferencia existe entre SUSEJ DE y WM?",
@@ -57,7 +60,11 @@ const preguntas = [
   {
     pregunta: "¿Puedo probar SUSEJ WM en VirtualBox?",
     respuesta:
-      "El equipo reporta arranque Live en VirtualBox con EFI y VMSVGA. La instalación completa del escritorio SUSEJ en disco no está verificada. La ISO aún no está disponible públicamente."
+      "El equipo reportó arranque Live de shell0.2 en VirtualBox con EFI y VMSVGA. Puedes descargar la ISO de prueba actual e intentar reproducir el procedimiento. El arranque de esta ISO y la instalación completa siguen pendientes de validación."
+  },
+  {
+    pregunta: "¿Cómo verifico la descarga?",
+    respuesta: "En Windows, abre PowerShell y ejecuta Get-FileHash -Algorithm SHA256 con la ruta de la ISO entre comillas. Compara el resultado con el SHA-256 publicado para ese archivo en Descargas, si está disponible. El valor reportado de WM-Minimalista aún no se ha comprobado de forma independiente."
   },
   {
     pregunta: "¿La instalación puede borrar mis archivos?",
@@ -69,7 +76,7 @@ const preguntas = [
 
 <Layout
   titulo="Instalación | SUSEJ Linux"
-  descripcion="Guía preliminar de arranque Live en VirtualBox y requisitos estimados de SUSEJ WM; instalación en disco pendiente."
+  descripcion="Descarga las dos ediciones de prueba de SUSEJ Linux y consulta la guía preliminar de arranque Live de WM en VirtualBox."
 >
   <!-- PRESENTACIÓN -->
   <section class="intro">
@@ -79,10 +86,11 @@ const preguntas = [
 
     <p class="intro-descripcion">
       Prepárate para descubrir SUSEJ Linux.
-      Conoce nuestras dos ediciones y la guía preliminar de arranque Live de SUSEJ WM. La instalación completa sigue pendiente.
+      Descarga nuestras dos ediciones de prueba y consulta la guía preliminar de arranque Live de SUSEJ WM. La instalación completa sigue pendiente de validación.
     </p>
 
-    <a href="#guia" class="boton">
+    <a href="/descargas" class="boton">Descargar SUSEJ Linux ↓</a>
+    <a href="#guia" class="boton" style="margin: 8px;">
       Ver guía de VirtualBox →
     </a>
   </section>
@@ -116,8 +124,8 @@ const preguntas = [
             ))}
           </ul>
 
-          <a href="/descargas" class="boton">
-            Ver edición →
+          <a href={edicion.descarga} class="boton" target="_blank" rel="noopener noreferrer">
+            Descargar {edicion.nombre} ↓
           </a>
         </article>
       ))}
@@ -131,7 +139,7 @@ const preguntas = [
         <p class="etiqueta">ANTES DE COMENZAR</p>
         <h2>Requisitos estimados · SUSEJ WM</h2>
         <p>
-          Estimaciones del equipo para shell0.2, sin pruebas de rendimiento suficientes. Los requisitos de SUSEJ DE siguen pendientes.
+          Estimaciones históricas del equipo para shell0.2, sin pruebas de rendimiento suficientes. No constituyen requisitos confirmados de las ISO publicadas. Los requisitos de SUSEJ DE siguen pendientes.
         </p>
       </div>
 
@@ -164,7 +172,7 @@ const preguntas = [
         <p class="etiqueta">ARRANQUE EN MODO LIVE</p>
         <h2>Prueba SUSEJ WM en VirtualBox</h2>
         <p>
-          Guía preliminar basada en el procedimiento reportado por el equipo para shell0.2. No es una guía de instalación en disco.
+          Guía preliminar basada en el procedimiento reportado por el equipo para shell0.2, adaptada a la descarga actual. No se ha validado con las ISO publicadas y no es una guía de instalación en disco.
         </p>
       </div>
 
@@ -184,13 +192,13 @@ const preguntas = [
       <div class="aviso">
         <strong>Advertencia: instalación no disponible como procedimiento validado</strong>
         <p>
-          Se reportan problemas de audio y franjas gráficas en VirtualBox. El acceso «Instalar SUSEJ» abre archinstall 4.5, que actualmente instala Arch Linux, no el escritorio personalizado SUSEJ. Puede borrar el disco seleccionado. No ejecutes el instalador durante esta prueba Live. Las pruebas en PC real y la instalación completa están pendientes.
+          En shell0.2 se reportaron problemas de audio y franjas gráficas en VirtualBox. En esa versión, el acceso «Instalar SUSEJ» abría archinstall 4.5 e instalaba Arch Linux, no el escritorio personalizado SUSEJ. El comportamiento de las ISO publicadas aún no está confirmado. Un instalador puede borrar el disco seleccionado. No lo ejecutes durante esta prueba Live. Las pruebas en PC real y la instalación completa están pendientes.
         </p>
       </div>
     </div>
   </section>
 
-  <p class="nota" style="padding: 0 20px 35px;">Fuente: documentación del equipo SUSEJ, 3 de diciembre de 2026. Procedimiento reportado, pendiente de comprobación independiente.</p>
+  <p class="nota" style="padding: 0 20px 35px;">Fuente del procedimiento y requisitos históricos: documentación del equipo SUSEJ, 3 de diciembre de 2026. Enlaces de descarga actualizados el 10 de diciembre de 2026. Comprobación independiente pendiente.</p>
 
   <!-- PREPARACIÓN DEL USB -->
   <section class="usb">
@@ -205,9 +213,7 @@ const preguntas = [
         </p>
 
         <p>
-          Cuando publiquemos las primeras versiones,
-          añadiremos instrucciones detalladas para
-          preparar el dispositivo y verificar la descarga.
+          Descarga la ISO de tu edición desde la sección Descargas. Para una futura prueba de arranque USB, comprueba el SHA-256 cuando esté disponible y utiliza una memoria USB vacía con capacidad suficiente. La creación de un USB de arranque puede borrar su contenido. Por ahora recomendamos las pruebas en una máquina virtual aislada.
         </p>
 
         <a href="/descargas" class="boton">
@@ -217,8 +223,8 @@ const preguntas = [
 
       <div class="usb-visual">
         <div class="usb-icono" aria-hidden="true">💾</div>
-        <h3>Imagen ISO de prueba</h3>
-        <p>Descarga pública pendiente</p>
+        <h3>Imágenes ISO de prueba</h3>
+        <p>SUSEJ DE y SUSEJ WM-Minimalista</p>
         <span>Proyecto en desarrollo</span>
       </div>
     </div>
@@ -254,8 +260,7 @@ const preguntas = [
     <h2>Tu sistema. <span>Tu estilo.</span></h2>
 
     <p>
-      Estamos preparando una experiencia Linux
-      con dos ediciones y una identidad propia.
+      Explora las dos ediciones de prueba de SUSEJ Linux y sigue las novedades de nuestro proyecto.
     </p>
 
     <a href="/blog" class="boton">
